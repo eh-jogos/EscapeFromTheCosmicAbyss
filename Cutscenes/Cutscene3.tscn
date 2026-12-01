@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=3 uid="uid://cu28yjxiyb63d"]
+[gd_scene load_steps=121 format=3 uid="uid://cu28yjxiyb63d"]
 
 [ext_resource type="Script" uid="uid://cmud3amsy5u0b" path="res://Cutscenes/Cutscene3.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://b0c64qmkgajsy" path="res://Cutscenes/pngs/Cutscene3/page1/frame1/img.png" id="3"]
@@ -1432,6 +1432,18 @@ tracks/6/keys = {
 "update": 2,
 "values": ["[stop]"]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Frame3/KbroomSfx:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.01),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="21"]
 resource_name = "01_fade"
@@ -1825,13 +1837,29 @@ tracks/12/keys = {
 "values": ["stop"]
 }
 
+[sub_resource type="Animation" id="Animation_et53r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame3/KbroomSfx:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_du1vb"]
 _data = {
 &"00_base": SubResource("20"),
 &"01_fade": SubResource("21"),
 &"02_frame1": SubResource("22"),
 &"03_frame2": SubResource("23"),
-&"04_frame3": SubResource("24")
+&"04_frame3": SubResource("24"),
+&"RESET": SubResource("Animation_et53r")
 }
 
 [sub_resource type="Animation" id="25"]
@@ -3330,8 +3358,6 @@ out of here!![/center]"
 visible_characters_behavior = 3
 
 [node name="Scene4" type="Control" parent="Scenes"]
-visible = false
-modulate = Color(1, 1, 1, 0)
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -3358,18 +3384,17 @@ offset_bottom = 1080.0
 texture = ExtResource("10")
 
 [node name="Frame3" type="TextureRect" parent="Scenes/Scene4"]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("24")
 
 [node name="KbroomSfx" type="Sprite2D" parent="Scenes/Scene4/Frame3"]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(1619.99, 590.739)
 texture = ExtResource("25")
 
 [node name="Frame1" type="TextureRect" parent="Scenes/Scene4"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 25.0
 offset_top = 60.0
@@ -3382,7 +3407,6 @@ position = Vector2(300, 480)
 texture = ExtResource("27")
 
 [node name="Frame2" type="TextureRect" parent="Scenes/Scene4"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 660.0
 offset_top = 60.0
@@ -3475,7 +3499,6 @@ libraries = {
 
 [node name="Scene5" type="Control" parent="Scenes"]
 visible = false
-modulate = Color(1, 1, 1, 0)
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -3502,7 +3525,6 @@ offset_bottom = 1080.0
 texture = ExtResource("10")
 
 [node name="Splash" type="TextureRect" parent="Scenes/Scene5"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -3510,7 +3532,6 @@ texture = ExtResource("36")
 
 [node name="VooosshSfx" type="Sprite2D" parent="Scenes/Scene5"]
 position = Vector2(676.498, 482.489)
-scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("37")
 offset = Vector2(238.502, -165.489)
 
@@ -3674,6 +3695,7 @@ visible_characters_behavior = 3
 visible_ratio = 0.0
 
 [node name="Scene7" type="Control" parent="Scenes"]
+visible = false
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
