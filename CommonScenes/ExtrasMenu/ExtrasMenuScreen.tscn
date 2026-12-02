@@ -779,7 +779,8 @@ offset_bottom = 964.0
 color = Color(0.266667, 0.65098, 1, 0.6)
 
 [node name="MenuContainer" type="VBoxContainer" parent="."]
-modulate = Color(1, 1, 1, 0.901961)
+visible = false
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -851,8 +852,6 @@ script = ExtResource("4")
 pressed_sfx = "Confirm"
 
 [node name="AchievementsMenu" type="VBoxContainer" parent="."]
-visible = false
-modulate = Color(1, 1, 1, 0)
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -952,7 +951,8 @@ _title = "Infinite Jetpacker"
 _description = "Complete at least 2 full laps on Arcade Mode"
 _unachieved = ExtResource("31")
 _achieved = ExtResource("13")
-_achievement_variable = "has_completed_arcade"
+_type = 1
+_achievement_variable = "has_enough_arcade_laps"
 
 [node name="ShutUp" parent="AchievementsMenu/Line2" instance=ExtResource("29")]
 layout_mode = 2

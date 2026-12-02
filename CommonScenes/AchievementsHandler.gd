@@ -151,6 +151,10 @@ func has_enough_laser_dodges() -> bool:
 	return current_lasers >= TARGET_LASER_DODGES
 
 
+func has_enough_arcade_laps() -> bool:
+	return arcade_highscore >= TARGET_ARCADE_SCORE
+
+
 func increment_screams_heard() -> void:
 	if not has_heard_the_scream:
 		has_heard_the_scream = true
