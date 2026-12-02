@@ -30,7 +30,7 @@ func _ready():
 	extras_btn = get_node("MenuContainer/Extras")
 	quit_btn = get_node("MenuContainer/QuitGame")
 	
-	toggle_menuitems(game_mode)
+	toggle_menuitems()
 	
 	Global.connect("update_main_menu", Callable(self, "_on_Global_update_main_menu"))
 	ScreenManager.connect("scene_above_cleared", Callable(self, "_on_ScreenManager_scene_abovel_cleared"))
@@ -87,17 +87,17 @@ func _on_NewGame_pressed():
 
 func _on_ArcadeMode_pressed():
 	game_mode = "arcade"
-	toggle_menuitems(game_mode)
+	toggle_menuitems()
 
 func _on_SpeedrunMode_pressed():
 	game_mode = "speedrun"
-	toggle_menuitems(game_mode)
+	toggle_menuitems()
 
 func _on_Back_pressed():
 	game_mode = "story"
-	toggle_menuitems(game_mode)
+	toggle_menuitems()
 
-func toggle_menuitems(should_grab_focus = true):
+func toggle_menuitems(should_grab_focus: = true):
 	if game_mode == "story":
 		get_tree().call_group("categorymenu", "hide")
 		get_tree().call_group("mainmenu", "show")
@@ -156,13 +156,13 @@ func toggle_menuitems(should_grab_focus = true):
 			back_btn.set_focus_neighbor(SIDE_BOTTOM, speedrun_btn.get_path())
 
 
-func _on_Category_pressed(upgrade_points):
+func _on_Category_pressed(upgrade_points: int) -> void:
 	var game_settings = {
 			"game mode": game_mode, 
-			"sub-mode": String(upgrade_points)
+			"sub-mode": str(upgrade_points)
 	}
 	Global.reset_category_progress(game_settings)
-	Global.set_game_mode(game_mode, String(upgrade_points))
+	Global.set_game_mode(game_mode, str(upgrade_points))
 	ScreenManager.load_screen(game_path)
 
 
