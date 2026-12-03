@@ -639,39 +639,25 @@ tracks/1/keys = {
 "update": 2,
 "values": [Color(1, 1, 1, 0)]
 }
-tracks/2/type = "method"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("MenuContainer/Achievements")
+tracks/2/path = NodePath("AchievementsMenu:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0.3),
 "transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"grab_focus"
-}]
+"update": 1,
+"values": [false]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AchievementsMenu:visible")
+tracks/3/path = NodePath("MenuContainer:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("MenuContainer:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -747,7 +733,7 @@ _data = {
 process_mode = 3
 layer = 4
 script = ExtResource("1")
-credits_scene_path = "res://CommonScenes/CreditsScene/CreditsScene.tscn"
+credits_scene_path = "uid://dgngvk44sul5i"
 cutscene_intro_path = "res://Cutscenes/Cutscene1.tscn"
 cutscene_level5_path = "res://Cutscenes/Cutscene2.tscn"
 cutscene_ending_path = "res://Cutscenes/Cutscene3.tscn"
@@ -765,7 +751,7 @@ libraries = {
 autoplay = "base"
 
 [node name="ColorFrame1" type="ColorRect" parent="."]
-modulate = Color(1, 1, 1, 0.9)
+modulate = Color(1, 1, 1, 0)
 offset_top = -3.0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -773,13 +759,12 @@ color = Color(0.247059, 0.054902, 0.156863, 1)
 
 [node name="ColorFrame2" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0.6)
-offset_top = 54.0
+offset_top = 660.0
 offset_right = 1920.0
-offset_bottom = 964.0
+offset_bottom = 660.0
 color = Color(0.266667, 0.65098, 1, 0.6)
 
 [node name="MenuContainer" type="VBoxContainer" parent="."]
-visible = false
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -852,6 +837,7 @@ script = ExtResource("4")
 pressed_sfx = "Confirm"
 
 [node name="AchievementsMenu" type="VBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -948,7 +934,7 @@ layout_mode = 2
 focus_neighbor_bottom = NodePath("../../BackToExtras")
 focus_mode = 2
 _title = "Infinite Jetpacker"
-_description = "Complete at least 2 full laps on Arcade Mode"
+_description = "Score 15000 points or more in Arcade Mode."
 _unachieved = ExtResource("31")
 _achieved = ExtResource("13")
 _type = 1
@@ -1036,6 +1022,7 @@ script = ExtResource("4")
 pressed_sfx = "Confirm"
 
 [node name="ScanlineFx" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
 
 [node name="ScanlineDark" type="Sprite2D" parent="ScanlineFx"]
 position = Vector2(960, 505)
@@ -1058,15 +1045,17 @@ libraries = {
 autoplay = "scanline loop"
 
 [node name="TopEdge" type="ColorRect" parent="."]
-offset_top = 42.0
-offset_right = 1920.0
-offset_bottom = 57.0
+offset_left = -2220.0
+offset_top = 652.0
+offset_right = -300.0
+offset_bottom = 667.0
 color = Color(0, 0.921569, 1, 1)
 
 [node name="BottomEdge" type="ColorRect" parent="."]
-offset_top = 952.0
-offset_right = 1920.0
-offset_bottom = 967.0
+offset_left = -2220.0
+offset_top = 652.0
+offset_right = -300.0
+offset_bottom = 667.0
 color = Color(0, 0.921569, 1, 1)
 
 [node name="LegendConfirmCancel" parent="." instance=ExtResource("7")]

@@ -125,8 +125,7 @@ func clear_above():
 	get_tree().get_root().remove_child(scene_above)
 	
 	if previous_focuses.size() > 0:
-		previous_focus = previous_focuses[previous_focuses.size()-1]
-		previous_focuses.pop_back()
+		previous_focus = previous_focuses.pop_back()
 	
 	if scenes_bellow.size() > 0:
 		scene_below = scenes_bellow[scenes_bellow.size()-1]
