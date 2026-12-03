@@ -73,6 +73,6 @@ func _set_selected_part(value):
 		return
 	
 	var actual_part = get(selected_part)
-	print(actual_part)
+	print_debug(actual_part)
 	color_picker.selected_part = actual_part
 	color_picker.set_current_color()
