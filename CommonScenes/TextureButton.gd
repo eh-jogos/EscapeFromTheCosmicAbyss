@@ -1,9 +1,8 @@
 extends Button
 
 func _ready():
-	self.connect("mouse_enter", Callable(self, "_on_mouse_enter"))
-	pass
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
 
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()

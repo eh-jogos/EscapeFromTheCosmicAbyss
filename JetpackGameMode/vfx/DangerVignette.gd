@@ -5,7 +5,7 @@ extends ColorRect
 var current_duration: = -1
 
 func _ready():
-	Global.connect("start_danger", Callable(self, "_on_start_danger"))
+	Utilities.connect_to(Global.start_danger, _on_start_danger)
 
 
 func _on_start_danger(duration: int) -> void:

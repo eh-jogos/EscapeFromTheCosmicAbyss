@@ -69,7 +69,7 @@ func _ready() -> void:
 		update_joypad_prompts_manually()
 	
 	set_process_input(false)
-	Input.connect("joy_connection_changed", Callable(self, "_on_Input_joy_connection_changed"))
+	Utilities.connect_to(Input.joy_connection_changed, _on_Input_joy_connection_changed)
 	
 	var input_devices = Input.get_connected_joypads()
 	if input_devices.size() > 0:

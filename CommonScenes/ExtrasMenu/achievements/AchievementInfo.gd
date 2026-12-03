@@ -13,8 +13,10 @@ extends VBoxContainer
 
 
 ### Built in Engine Methods ---------------
+
 func _ready():
-	Global.connect("achievement_info_sent", Callable(self, "_on_Global_achievement_info_sent"))
+	Utilities.connect_to(Global.achievement_info_sent, _on_Global_achievement_info_sent)
+
 ### ---------------------------------------
 
 
@@ -24,6 +26,7 @@ func _ready():
 
 
 ### Private Methods -----------------------
+
 func _on_Global_achievement_info_sent(title: String, description: String):
 	_title.text = title
 	_description.text = description

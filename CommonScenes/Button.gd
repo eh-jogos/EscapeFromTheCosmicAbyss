@@ -4,18 +4,16 @@ extends BaseButton
 @export_enum("Confirm", "Change") var pressed_sfx = "Change"
 
 func _ready():
-	connect("mouse_entered", Callable(self, "_on_mouse_entered"))
-	if not is_connected("focus_entered", Callable(self, "_on_focus_entered")):
-		connect("focus_entered", Callable(self, "_on_focus_entered"))
+	Utilities.connect_to(mouse_entered, _on_mouse_entered)
+	Utilities.connect_to(focus_entered, _on_focus_entered)
 
 
 func _on_focus_entered():
+	# TODO This should probably be somewhere else
 	SoundManager.stop_preview_bgm()
 	
-	if not is_connected("focus_exited", Callable(self, "_on_focus_exited")):
-		connect("focus_exited", Callable(self, "_on_focus_exited"))
-	if not is_connected("pressed", Callable(self, "_on_pressed")):
-		connect("pressed", Callable(self, "_on_pressed"))
+	Utilities.connect_to(focus_exited, _on_focus_exited)
+	Utilities.connect_to(pressed, _on_pressed)
 
 
 func _on_mouse_entered():
@@ -29,14 +27,11 @@ func _on_focus_exited():
 
 
 func _on_pressed():
-	if is_connected("focus_exited", Callable(self, "_on_focus_exited")):
-		disconnect("focus_exited", Callable(self, "_on_focus_exited"))
+	Utilities.disconnect_from(focus_exited, _on_focus_exited)
 	
 	if pressed_sfx == "Confirm":
 		SoundManager.play_sfx(pressed_sfx)
 	else:
 		SoundManager.play_sfx(pressed_sfx, true)
 		await get_tree().process_frame
-		if not is_connected("focus_exited", Callable(self, "_on_focus_exited")):
-			connect("focus_exited", Callable(self, "_on_focus_exited"))
-	
+		Utilities.connect_to(focus_exited, _on_focus_exited)
