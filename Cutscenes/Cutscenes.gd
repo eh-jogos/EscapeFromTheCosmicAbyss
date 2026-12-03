@@ -16,7 +16,7 @@ var current_step
 
 func _ready():
 	get_tree().set_pause(true)
-	set_process_input(true)
+	set_process_unhandled_input(true)
 	
 	next_button = get_node("Buttons/Next")
 	next_button.grab_focus()
@@ -94,6 +94,7 @@ func has_more_scenes():
 
 
 func close():
+	set_process_unhandled_input(false)
 	get_tree().set_pause(false)
 	cutscene_ended.emit()
 	if get_tree().get_current_scene() == self:

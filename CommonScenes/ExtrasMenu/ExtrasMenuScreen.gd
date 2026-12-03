@@ -73,23 +73,23 @@ func _unhandled_input(event):
 			focus_button.grab_focus()
 
 
-func _on_button_pressed(node):
+func _on_button_pressed(button: BasicGameButton):
 	var path
-	if node == _btn_credits:
+	if button == _btn_credits:
 		Global.was_credits_called_from_extras = true
 		path = credits_scene_path
-	elif node == _btn_intro:
+	elif button == _btn_intro:
 		path = cutscene_intro_path
-	elif node == _btn_level5:
+	elif button == _btn_level5:
 		path = cutscene_level5_path
-	elif node == _btn_ending:
+	elif button == _btn_ending:
 		Global.was_ending_called_from_extras = true
 		path = cutscene_ending_path
 	else:
-		print("ERROR | INVALID BUTTON PRESSED: %s"%node)
+		print("ERROR | INVALID BUTTON PRESSED: %s"%button)
 	
 	set_process_unhandled_input(false)
-	ScreenManager.black_transition(path, node, self)
+	ScreenManager.black_transition(path, button, self)
 
 
 func _on_Back_pressed():
