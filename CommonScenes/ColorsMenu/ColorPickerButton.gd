@@ -3,46 +3,49 @@ extends ColorPickerButton
 var category = ""
 var selected_part = ""
 
-@onready var back_panel = self.get_popup()
-@onready var color_picker_container = back_panel.get_child(0)
-
-@onready var color_choose_line = color_picker_container.get_child(0)
-@onready var saturation_value_square = color_choose_line.get_child(0)
-@onready var hue_slider = color_choose_line.get_child(1)
-
-@onready var color_preview_line = color_picker_container.get_child(1)
-@onready var color_preview = color_preview_line.get_child(0)
-@onready var color_pick_button = color_preview_line.get_child(1)
-
-@onready var separator1 = color_picker_container.get_child(3)
-@onready var separator2 = color_picker_container.get_child(5)
-
-@onready var sliders_container = color_picker_container.get_child(4)
-@onready var red_slider_line = sliders_container.get_child(0)
-@onready var green_slider_line = sliders_container.get_child(1)
-@onready var blue_slider_line = sliders_container.get_child(2)
-@onready var slider_separator_line = sliders_container.get_child(3)
-@onready var options_line = sliders_container.get_child(4)
-@onready var hsv_mode_option = options_line.get_child(0)
-@onready var raw_mode_option = options_line.get_child(1)
-@onready var toggle_output_button = options_line.get_child(2)
-@onready var hex_code_line_edit = options_line.get_child(3)
-
-@onready var presets_line = color_picker_container.get_child(7)
-
+@onready var _popup: PopupPanel = get_popup()
+@onready var _picker: ColorPicker = get_picker()
 @onready var _button_area : Button = get_node("ButtonArea")
 
 func _ready():
+	_popup.transient = true
+	_popup.mouse_passthrough = true
+	print("is mouse_passthrough? %s"%[_popup.mouse_passthrough])
 	_name_color_picker_elements()
 	_set_color_picker_appearence()
 	
 	connect("color_changed", Callable(self, "_on_color_changed"))
 	connect("focus_entered", Callable(self, "_on_focus_entered"))
 	connect("focus_exited", Callable(self, "_on_focus_exited"))
-	back_panel.connect("popup_hide", Callable(self, "_on_popup_hide"))
-	back_panel.connect("visibility_changed", Callable(self, "_on_backpanel_visibility_changed"))
+	_popup.connect("popup_hide", Callable(self, "_on_popup_hide"))
+	_popup.connect("visibility_changed", Callable(self, "_on_backpanel_visibility_changed"))
 	
 	Global.connect("reset_color_pickers", Callable(self, "_on_Global_reset_color_pickers"))
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_right"):
+		Global.navigated_to_right.emit()
+	elif event.is_action_pressed("ui_left"):
+		Global.navigated_to_left.emit()
+
+
+func _process(_delta):
+	if not _popup.visible:
+		return
+	
+	var has_color_changed = false
+	
+	has_color_changed = _handle_color_input("hue")
+	has_color_changed = _handle_color_input("saturation")
+	has_color_changed = _handle_color_input("value")
+	
+	if has_color_changed:
+		color_changed.emit()
+	
+	if Input.is_action_just_pressed("ui_accept"):
+		_popup.hide()
+
 
 func set_current_color():
 	color = Global.savedata.colors[category][selected_part]
@@ -65,7 +68,7 @@ func _on_popup_hide():
 	
 	SoundManager.play_sfx("Change")
 	
-	self.grab_focus()
+	grab_focus()
 
 
 func _on_focus_entered():
@@ -80,31 +83,7 @@ func _on_focus_exited():
 
 
 func _on_ButtonArea_mouse_enter():
-	self.grab_focus()
-
-
-func _on_ColorPickerButton_gui_input( event ):
-	if event.is_action_pressed("ui_right"):
-		Global.navigated_to_right.emit()
-	elif event.is_action_pressed("ui_left"):
-		Global.navigated_to_left.emit()
-
-
-func _process(_delta):
-	if not back_panel.visible:
-		return
-	
-	var has_color_changed = false
-	
-	has_color_changed = _handle_color_input("hue")
-	has_color_changed = _handle_color_input("saturation")
-	has_color_changed = _handle_color_input("value")
-	
-	if has_color_changed:
-		color_changed.emit()
-	
-	if Input.is_action_just_pressed("ui_accept"):
-		back_panel.hide()
+	grab_focus()
 
 
 func _handle_color_input(hsv_option: String) -> bool:
@@ -130,17 +109,17 @@ func _handle_color_input(hsv_option: String) -> bool:
 					+ "hue, saturation or value"%[hsv_option])
 			return false
 	
-	has_color_changed = true
 	
 	if Input.is_action_pressed(action_up):
 		var strength = Input.get_action_strength(action_up)
 		color[color_string] = clamp(color[color_string] + 0.01 * abs(strength), 0.0, 1.0)
 		print("color.%s changed: %s | strength: %s"%[color_string, color[color_string], strength])
+		has_color_changed = true
 	elif Input.is_action_pressed(action_down):
 		var strength = Input.get_action_strength(action_down)
 		color[color_string] = clamp(color[color_string] - 0.01 * abs(strength), 0.0, 1.0)
 		print("color.%s changed: %s | strength: %s"%[color_string, color[color_string], strength])
-	
+		has_color_changed = true
 	
 	return has_color_changed
 
@@ -151,40 +130,46 @@ func _on_Cooldown_timeout():
 
 
 func _set_color_picker_appearence() -> void:
-	color_preview_line.hide()
-	sliders_container.hide()
-	presets_line.hide()
-	separator1.hide()
-	separator2.hide()
-	
-	hue_slider.set_custom_minimum_size(Vector2(40,0))
-	back_panel.custom_minimum_size = Vector2.ONE * 400
+	_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_picker.presets_visible = false
+	_picker.sliders_visible = false
+	_picker.hex_visible = false
+	_picker.sampler_visible = false
+	_picker.color_modes_visible = false
+	#color_preview_line.hide()
+	#sliders_container.hide()
+	#presets_line.hide()
+	#separator1.hide()
+	#separator2.hide()
+	#
+	#hue_slider.set_custom_minimum_size(Vector2(40,0))
+	_popup.min_size = Vector2.ONE * 400
 
 
 func _name_color_picker_elements() -> void:
 	# I'm doing this just to help with debugging
-	back_panel.name = "BackPanel"
-	color_picker_container.name = "ColorPickerContainer"
-	color_choose_line.name = "ColorChooseLine"
-	saturation_value_square.name = "SVSquare"
-	hue_slider.name = "HueSlider"
-	color_preview_line.name = "ColorPreviewLine"
-	color_preview.name = "ColorPreview"
-	color_pick_button.name = "ColorPickButton"
-	sliders_container.name = "SlidersContainer"
-	red_slider_line.name = "RedSliderLine"
-	green_slider_line.name = "GreenSliderLine"
-	blue_slider_line.name = "BlueSliderLine"
-	slider_separator_line.name = "SeparatorLine"
-	hsv_mode_option.name = "HSVModeOption"
-	raw_mode_option.name = "RawModeOption"
-	toggle_output_button.name = "ToggleOutputFormatButton"
-	hex_code_line_edit.name = "HexCodeLineEdit"
-	presets_line.name = "PresetsLine"
+	_popup.name = "BackPanel"
+	#color_picker_container.name = "ColorPickerContainer"
+	#color_choose_line.name = "ColorChooseLine"
+	#saturation_value_square.name = "SVSquare"
+	#hue_slider.name = "HueSlider"
+	#color_preview_line.name = "ColorPreviewLine"
+	#color_preview.name = "ColorPreview"
+	#color_pick_button.name = "ColorPickButton"
+	#sliders_container.name = "SlidersContainer"
+	#red_slider_line.name = "RedSliderLine"
+	#green_slider_line.name = "GreenSliderLine"
+	#blue_slider_line.name = "BlueSliderLine"
+	#slider_separator_line.name = "SeparatorLine"
+	#hsv_mode_option.name = "HSVModeOption"
+	#raw_mode_option.name = "RawModeOption"
+	#toggle_output_button.name = "ToggleOutputFormatButton"
+	#hex_code_line_edit.name = "HexCodeLineEdit"
+	#presets_line.name = "PresetsLine"
 
 
 func _on_backpanel_visibility_changed():
-	if back_panel.visible:
+	if _popup.visible:
 		Global.color_picker_opened.emit()
 	else:
 		Global.color_picker_closed.emit()

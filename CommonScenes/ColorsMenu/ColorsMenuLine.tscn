@@ -15,6 +15,7 @@ mouse_filter = 0
 theme = ExtResource("1_6n4xi")
 theme_override_constants/separation = 30
 script = ExtResource("1")
+description = "Change"
 
 [node name="ColorPickerButton" type="ColorPickerButton" parent="."]
 light_mask = 1024
@@ -48,6 +49,7 @@ focus_neighbor_right = NodePath(".")
 mouse_filter = 0
 theme_type_variation = &"PureTextMinorButton"
 theme_override_colors/font_color = Color(0, 0.960784, 1, 1)
+text = "Change"
 vertical_alignment = 1
 
 [node name="ButtonArea" type="Button" parent="ColorPickerButton"]
