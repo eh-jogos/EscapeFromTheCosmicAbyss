@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://fwteuduqopes"]
 
 [ext_resource type="Script" uid="uid://dhw2c16uuth41" path="res://CommonScenes/Global.gd" id="1"]
-[ext_resource type="PackedScene" path="res://CommonScenes/MousePointerHandler.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bugx40nq2kxxe" path="res://CommonScenes/MousePointerHandler.tscn" id="2"]
 [ext_resource type="Script" uid="uid://bfn3iyru235ol" path="res://CommonScenes/AchievementsHandler.gd" id="4"]
 
 [node name="Global" type="Node"]

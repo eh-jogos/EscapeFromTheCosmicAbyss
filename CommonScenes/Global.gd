@@ -200,6 +200,7 @@ var base_savedata = {
 }
 
 @onready var achievements_handler: AchievementsHandler = $AchievementsHandler
+@onready var mouse_pointer_hander: MousePointerHandler = $MousePointerHandler
 
 func _ready():
 	base_savedata.colors = default_color_scheme.duplicate(true)
