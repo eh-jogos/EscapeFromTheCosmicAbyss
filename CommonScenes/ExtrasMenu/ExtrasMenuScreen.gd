@@ -6,27 +6,21 @@ extends CanvasLayer
 @export_file("*.tscn") var cutscene_ending_path
 
 # node variables
-var credits
-var intro
-var level5
-var ending
-var back
-var animator
+@onready var _btn_achievements: BasicGameButton = $MenuContainer/Achievements
+@onready var _btn_credits: BasicGameButton = $MenuContainer/Credits
+@onready var _btn_intro: BasicGameButton = $MenuContainer/Intro
+@onready var _btn_level5: BasicGameButton = $MenuContainer/Level5
+@onready var _btn_ending: BasicGameButton = $MenuContainer/Ending
+@onready var _btn_back: BasicGameButton = $MenuContainer/Back
+@onready var _animator: AnimationPlayer = $AnimationPlayer
 
 @onready var state_animator = $StatePlayer
 
 func _ready():
 	var last_unlocked_level = Global.savedata["story"]["last unlock"]
-	
-	credits = get_node("MenuContainer/Credits")
-	intro = get_node("MenuContainer/Intro")
-	level5 = get_node("MenuContainer/Level5")
-	ending = get_node("MenuContainer/Ending")
-	back = get_node("MenuContainer/Back")
-	
 	ScreenManager.connect("mid_transition_reached", Callable(self, "_on_ScreenManager_mid_transition_reached"))
 	
-	var buttons = [credits, intro, level5, ending]
+	var buttons = [_btn_credits, _btn_intro, _btn_level5, _btn_ending]
 	for button in buttons:
 		button.set_disabled(true)
 		button.focus_mode = Control.FOCUS_NONE
@@ -34,28 +28,26 @@ func _ready():
 			button.connect("pressed", Callable(self, "_on_button_pressed").bind(button))
 	
 	if credits_scene_path == "":
-		intro.focus_neighbor_top = intro.get_path_to(back)
+		_btn_intro.focus_neighbor_top = _btn_intro.get_path_to(_btn_back)
 	else:
-		credits.set_disabled(false)
-		credits.focus_mode = Control.FOCUS_ALL
+		_btn_credits.set_disabled(false)
+		_btn_credits.focus_mode = Control.FOCUS_ALL
 	
 	if Global.is_tutorial_completed() or Global.is_story_completed():
-		intro.set_disabled(false)
-		intro.focus_mode = Control.FOCUS_ALL
-		if back.has_focus():
-			intro.grab_focus()
+		_btn_intro.set_disabled(false)
+		_btn_intro.focus_mode = Control.FOCUS_ALL
 	
 	if last_unlocked_level > 5 or Global.is_story_completed():
-		level5.set_disabled(false)
-		level5.focus_mode = Control.FOCUS_ALL
+		_btn_level5.set_disabled(false)
+		_btn_level5.focus_mode = Control.FOCUS_ALL
 	
 	if Global.is_story_completed():
-		ending.set_disabled(false)
-		ending.focus_mode = Control.FOCUS_ALL
+		_btn_ending.set_disabled(false)
+		_btn_ending.focus_mode = Control.FOCUS_ALL
 	
-	
-	animator = self.get_node("AnimationPlayer")
-	animator.play("open")
+	_animator.play("open")
+	await _animator.animation_finished
+	_btn_achievements.grab_focus()
 
 
 func _unhandled_input(event):
@@ -63,15 +55,15 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("ui_cancel"):
-		var focus_button: Button
+		var focus_button: BasicGameButton = null
 		var back_to_extras = $AchievementsMenu/BackToExtras
 		if state_animator.assigned_animation == "achievements_menu":
 			focus_button = back_to_extras
 		else:
-			focus_button = back
+			focus_button = _btn_back
 		
 		if focus_button.has_focus():
-			if focus_button == back:
+			if focus_button == _btn_back:
 				_on_Back_pressed()
 			elif focus_button == back_to_extras:
 				_on_BackToExtras_pressed()
@@ -81,27 +73,29 @@ func _unhandled_input(event):
 			focus_button.grab_focus()
 
 
-func _on_button_pressed(node):
+func _on_button_pressed(button: BasicGameButton):
 	var path
-	if node == credits:
+	if button == _btn_credits:
 		Global.was_credits_called_from_extras = true
 		path = credits_scene_path
-	elif node == intro:
+	elif button == _btn_intro:
 		path = cutscene_intro_path
-	elif node == level5:
+	elif button == _btn_level5:
 		path = cutscene_level5_path
-	elif node == ending:
+	elif button == _btn_ending:
 		Global.was_ending_called_from_extras = true
 		path = cutscene_ending_path
 	else:
-		print("ERROR | INVALID BUTTON PRESSED: %s"%node)
+		print("ERROR | INVALID BUTTON PRESSED: %s"%button)
 	
-	ScreenManager.black_transition(path, node, self)
+	set_process_unhandled_input(false)
+	ScreenManager.black_transition(path, button, self)
+
 
 func _on_Back_pressed():
-	animator.play("close")
+	_animator.play("close")
 	SoundManager.play_sfx("Confirm")
-	await animator.animation_finished
+	await _animator.animation_finished
 	ScreenManager.clear_above()
 
 
@@ -111,15 +105,16 @@ func _on_ScreenManager_mid_transition_reached():
 	var bg_dark = $ColorFrame1
 	var bg_screen = $ColorFrame2
 	if ScreenManager.scene_above == self:
-		animator.assigned_animation = "open"
-		animator.seek(animator.current_animation_length, true)
+		_animator.assigned_animation = "open"
+		_animator.seek(_animator.current_animation_length, true)
 		legend_confirm_cancel.show()
 		menu_container.show()
 		bg_dark.show()
 		bg_screen.show()
+		set_process_unhandled_input(true)
 	else:
-		animator.assigned_animation = "close"
-		animator.seek(animator.current_animation_length, true)
+		_animator.assigned_animation = "close"
+		_animator.seek(_animator.current_animation_length, true)
 		legend_confirm_cancel.hide()
 		menu_container.hide()
 		bg_dark.hide()
@@ -132,3 +127,5 @@ func _on_Achievements_pressed():
 
 func _on_BackToExtras_pressed():
 	state_animator.play("extras_menu")
+	await state_animator.animation_finished
+	_btn_achievements.grab_focus()

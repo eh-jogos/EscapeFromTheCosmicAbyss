@@ -66,8 +66,7 @@ func _ready():
 	laps_congrats = laps_results.get_node("LapsContainer/HighlapsText")
 	laps_congrats.hide()
 	
-	game = get_parent().get_parent()
-	game_mode = game.game_mode
+	
 #	replay_btn.grab_focus()
 	
 	if not upgrade_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
@@ -75,6 +74,10 @@ func _ready():
 	
 	if not level_select_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
 		level_select_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
+	
+	game = get_parent().get_parent()
+	await game.ready
+	game_mode = game.game_mode
 	
 	if game_mode == "story":
 		replay_btn.show()

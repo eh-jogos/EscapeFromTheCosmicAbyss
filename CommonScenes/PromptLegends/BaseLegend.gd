@@ -22,6 +22,8 @@ func _ready() -> void:
 
 ### Public Methods ------------------------
 func fade_in() -> void:
+	if not visible:
+		visible = true
 	_animator.play("fade_in")
 
 

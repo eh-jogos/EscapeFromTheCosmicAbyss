@@ -1,6 +1,7 @@
 extends "res://Cutscenes/Cutscenes.gd"
 
 func close():
+	set_process_unhandled_input(false)
 	get_tree().set_pause(false)
 	cutscene_ended.emit()
 	if get_tree().get_current_scene() == self:

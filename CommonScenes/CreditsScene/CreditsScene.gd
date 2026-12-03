@@ -31,7 +31,7 @@ func _input(_event):
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_accept"):
 		if _animator.is_playing():
-			_animator.stop(false)
+			_animator.pause()
 		else:
 			_animator.play()
 	
@@ -41,17 +41,17 @@ func _unhandled_input(event):
 
 func _process(_delta):
 	if Input.is_action_pressed("ui_up"):
-		_animator.playback_speed = -SPEED_MODIFIER
+		_animator.speed_scale = -SPEED_MODIFIER
 	elif Input.is_action_pressed("ui_down"):
 		if not _animator.is_playing() and _animator.current_animation_position == 0:
 			_animator.play()
 		
-		_animator.playback_speed = SPEED_MODIFIER
+		_animator.speed_scale = SPEED_MODIFIER
 	else:
 		if not _animator.is_playing() and _animator.current_animation_position == 0:
 			_animator.play()
 		
-		_animator.playback_speed = 1
+		_animator.speed_scale = 1
 
 ### ---------------------------------------
 
