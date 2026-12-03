@@ -134,14 +134,9 @@ func _ready():
 	upgrade_brain = self.get_parent().get_parent()
 	stat_bar = self.get_node("UpgradeBar")
 	
-	if not self.is_connected("mouse_entered", Callable(self, "_on_mouse_enter")):
-		self.connect("mouse_entered", Callable(self, "_on_mouse_enter"))
-	
-	if not self.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		self.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	if not self.is_connected("focus_exited", Callable(self, "_on_focus_exit")):
-		self.connect("focus_exited", Callable(self, "_on_focus_exit"))
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 
 
 func _input(event):

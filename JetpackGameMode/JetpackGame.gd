@@ -205,8 +205,9 @@ func game_start():
 	if not current_level.intro_cutscene.is_empty() and not Global.is_retry:
 		set_game_state("Cutscene")
 		ScreenManager.black_transition(current_level.intro_cutscene, null, self)
-		if not ScreenManager.scene_above_loaded.is_connected(_on_intro_cutscene_loaded):
-			ScreenManager.scene_above_loaded.connect(_on_intro_cutscene_loaded, CONNECT_ONE_SHOT)
+		Utilities.connect_to(
+				ScreenManager.scene_above_loaded, _on_intro_cutscene_loaded, CONNECT_ONE_SHOT
+		)
 	else:
 		start_countdown()
 
@@ -300,8 +301,7 @@ func load_level(level_choice: int, load_all = false, loop = false):
 				boss_node = parallax_background.set_background_bosses(boss_data)
 				
 			if boss_node != null:
-				if not object_spawner.is_connected("beat_spawned", Callable(boss_node, "_on_beat_spawned")):
-					object_spawner.connect("beat_spawned", Callable(boss_node, "_on_beat_spawned"))
+				Utilities.connect_to(object_spawner.beat_spawned, boss_node._on_beat_spawned)
 				active_background_bosses.append(boss_node)
 	
 	if game_mode == "arcade":

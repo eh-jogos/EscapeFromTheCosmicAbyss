@@ -15,12 +15,15 @@ class_name BaseLegend
 
 
 ### Built in Engine Methods ---------------
+
 func _ready() -> void:
-	_animator.connect("animation_finished", Callable(self, "_on_animator_animation_finished"))
+	Utilities.connect_to(_animator.animation_finished, _on_animator_animation_finished)
+
 ### ---------------------------------------
 
 
 ### Public Methods ------------------------
+
 func fade_in() -> void:
 	if not visible:
 		visible = true
@@ -42,6 +45,7 @@ func hide_prompts() -> void:
 
 
 ### Private Methods -----------------------
+
 func _on_animator_animation_finished(anim_name: String) -> void:
 	match anim_name:
 		"fade_in", "editor":
@@ -51,4 +55,5 @@ func _on_animator_animation_finished(anim_name: String) -> void:
 		_:
 			push_error("Uregistered animation: %s"%[anim_name])
 			assert(false)
+
 ### ---------------------------------------

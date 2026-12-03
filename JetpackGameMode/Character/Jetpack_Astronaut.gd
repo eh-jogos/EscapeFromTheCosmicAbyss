@@ -90,8 +90,8 @@ func _ready():
 	
 	set_physics_process(true)
 	set_process_input(true)
+	Utilities.connect_to(Global.update_invincibility, _on_update_invincibility)
 	
-	Global.connect("update_invincibility", Callable(self, "_on_update_invincibility"))
 	if OS.is_debug_build():
 		if Global.is_invincible:
 			is_invincible = Global.is_invincible
@@ -288,8 +288,8 @@ func _input(event):
 		bullet_spawn.add_child(new_bullet)
 		new_bullet.set_laser_strength(laser_strength)
 		
-		if not new_bullet.is_connected("laser_end", Callable(self, "stop_shooting")):
-			new_bullet.connect("laser_end", Callable(self, "stop_shooting"))
+		Utilities.connect_to(new_bullet.laser_end, stop_shooting)
+
 
 func stop_shooting():
 	shooting = false

@@ -17,9 +17,8 @@ var highscore_label
 var game_settings
 
 func _ready():
-	self.connect("mouse_entered", Callable(self, "_on_mouse_enter"))
-	if not self.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		self.connect("focus_entered", Callable(self, "_on_focus_enter"))
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
 	
 	level_number = get_node(number_label)
 	level_title = get_node(title_label)
@@ -37,11 +36,10 @@ func _ready():
 
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
-	if not self.is_connected("focus_exited", Callable(self, "_on_focus_exit")):
-		self.connect("focus_exited", Callable(self, "_on_focus_exit"))
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 
 
 func _on_focus_exit():
@@ -49,12 +47,10 @@ func _on_focus_exit():
 
 
 func _on_LevelButton_pressed():
-	if self.is_connected("focus_exited", Callable(self, "_on_focus_exit")):
-		self.disconnect("focus_exited", Callable(self, "_on_focus_exit"))
-	
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 	SoundManager.play_sfx("Confirm")
 	
-	print("%s | Level Num: %s"%[self.get_name(),level_num])
+	print("%s | Level Num: %s"%[get_name(),level_num])
 	Global.is_retry = false
 	if game_settings["sub-mode"] == "select level":
 		set_level_and_close()
@@ -100,5 +96,5 @@ func toggle_particle(on_off):
 	particle_fx.set_emitting(on_off)
 
 func transition_animation(anim):
-	self.grab_focus()
+	grab_focus()
 	animator.play(anim)

@@ -7,25 +7,30 @@ extends BaseLegend
 # constants
 # public variables - order: export > normal var > onready 
 # private variables - order: export > normal var > onready 
+
+@onready var _cancel_prompt: HBoxContainer = $RootControl/LegendContainer/CancelPrompt
+
 ### ---------------------------------------
 
 
 ### Built in Engine Methods ---------------
+
 func _ready():
 	super()
-	ScreenManager.connect("scene_above_cleared", Callable(self, "_on_ScreenManager_scene_above_cleared"))
-	pass
+	Utilities.connect_to(ScreenManager.scene_above_cleared, _on_ScreenManager_scene_above_cleared)
 
 ### ---------------------------------------
 
 
 ### Public Methods ------------------------
+
 func show_cancel_prompt():
-	$RootControl/LegendContainer/CancelPrompt.show()
+	_cancel_prompt.show()
 
 
 func hide_cancel_prompt():
-	$RootControl/LegendContainer/CancelPrompt.hide()
+	_cancel_prompt.hide()
+
 ### ---------------------------------------
 
 

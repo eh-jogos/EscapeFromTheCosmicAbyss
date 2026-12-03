@@ -32,8 +32,8 @@ func _ready():
 	
 	toggle_menuitems()
 	
-	Global.connect("update_main_menu", Callable(self, "_on_Global_update_main_menu"))
-	ScreenManager.connect("scene_above_cleared", Callable(self, "_on_ScreenManager_scene_abovel_cleared"))
+	Utilities.connect_to(Global.update_main_menu, _on_Global_update_main_menu)
+	Utilities.connect_to(ScreenManager.scene_above_cleared, _on_ScreenManager_scene_abovel_cleared)
 	
 	prompt_legend.fade_in()
 
