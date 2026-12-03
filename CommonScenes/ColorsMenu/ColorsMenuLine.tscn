@@ -60,6 +60,5 @@ anchor_bottom = 1.0
 offset_right = 466.0
 mouse_filter = 1
 
-[connection signal="gui_input" from="ColorPickerButton" to="ColorPickerButton" method="_on_ColorPickerButton_gui_input"]
 [connection signal="timeout" from="ColorPickerButton/Cooldown" to="ColorPickerButton" method="_on_Cooldown_timeout"]
 [connection signal="mouse_entered" from="ColorPickerButton/ButtonArea" to="ColorPickerButton" method="_on_ButtonArea_mouse_enter"]

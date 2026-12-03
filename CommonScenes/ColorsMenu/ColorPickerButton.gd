@@ -10,6 +10,7 @@ var selected_part = ""
 func _ready():
 	_popup.transient = true
 	_popup.mouse_passthrough = true
+	
 	print("is mouse_passthrough? %s"%[_popup.mouse_passthrough])
 	_name_color_picker_elements()
 	_set_color_picker_appearence()
@@ -17,6 +18,8 @@ func _ready():
 	connect("color_changed", Callable(self, "_on_color_changed"))
 	connect("focus_entered", Callable(self, "_on_focus_entered"))
 	connect("focus_exited", Callable(self, "_on_focus_exited"))
+	
+	_popup.about_to_popup.connect(_on_popup_about_to_open)
 	_popup.connect("popup_hide", Callable(self, "_on_popup_hide"))
 	_popup.connect("visibility_changed", Callable(self, "_on_backpanel_visibility_changed"))
 	
@@ -61,6 +64,10 @@ func _on_Global_reset_color_pickers():
 	set_current_color()
 
 
+func _on_popup_about_to_open() -> void:
+	Global.mouse_pointer_hander.enabled = false
+
+
 func _on_popup_hide():
 	_button_area.mouse_filter = Control.MOUSE_FILTER_STOP
 	$Cooldown.start()
@@ -69,6 +76,7 @@ func _on_popup_hide():
 	SoundManager.play_sfx("Change")
 	
 	grab_focus()
+	Global.mouse_pointer_hander.enabled = true
 
 
 func _on_focus_entered():
