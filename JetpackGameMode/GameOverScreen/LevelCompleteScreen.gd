@@ -76,11 +76,8 @@ func _ready():
 	time_congrats = time_results.get_node("TimeContainer/HightimeText")
 	time_congrats.hide()
 	
-	if not _upgrade_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		_upgrade_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	if not _level_select_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		_level_select_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
+	Utilities.connect_to(_upgrade_btn.focus_entered, _on_focus_enter)
+	Utilities.connect_to(_level_select_btn.focus_entered, _on_focus_enter)
 	
 	if get_tree().current_scene == self:
 		game_mode = "story"

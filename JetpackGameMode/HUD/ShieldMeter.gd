@@ -4,7 +4,7 @@ var shield = preload("res://JetpackGameMode/HUD/ShiedIcon.tscn")
 
 
 func _ready():
-	Global.connect("shield_energy_updated_to", Callable(self, "_on_Global_shield_energy_updated_to"))
+	Utilities.connect_to(Global.shield_energy_updated_to, _on_Global_shield_energy_updated_to)
 
 
 func _on_Global_shield_energy_updated_to(amount):

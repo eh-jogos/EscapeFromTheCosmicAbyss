@@ -26,7 +26,8 @@ func _ready():
 	icon_position = icon.get_position()  #-- NOTE: Automatically converted by Godot 2 to 3 converter, please review
 	
 	total_length = progress_bar.get_size().x - initial_margin - ending_margin
-	Global.connect("barrier_tentacle_killed", Callable(self, "_on_Global_barrier_tentacle_killed"))
+	
+	Utilities.connect_to(Global.barrier_tentacle_killed, _on_Global_barrier_tentacle_killed)
 
 
 func create_barrier(step):

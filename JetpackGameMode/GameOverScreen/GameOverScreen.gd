@@ -2,11 +2,11 @@ extends Node2D
 
 @export_file var main_menu_path
 
-var replay_btn
-var upgrade_btn
+var replay_btn: BasicGameButton
+var upgrade_btn: BasicGameButton
+var quit_btn: BasicGameButton
+var level_select_btn: BasicGameButton
 var notification_circle
-var level_select_btn
-var quit_btn
 var animator
 
 var last_focus
@@ -68,12 +68,8 @@ func _ready():
 	
 	
 #	replay_btn.grab_focus()
-	
-	if not upgrade_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		upgrade_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	if not level_select_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		level_select_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
+	Utilities.connect_to(upgrade_btn.focus_entered, _on_focus_enter)
+	Utilities.connect_to(level_select_btn.focus_entered, _on_focus_enter)
 	
 	game = get_parent().get_parent()
 	await game.ready
@@ -122,7 +118,7 @@ func _unhandled_input(event) -> void:
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_pressed("ui_cancel"):
-		var focus_button: Button = quit_btn
+		var focus_button: BasicGameButton = quit_btn
 		if focus_button.has_focus():
 			_on_quit_pressed()
 		else:

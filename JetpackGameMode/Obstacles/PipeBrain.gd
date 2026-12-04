@@ -20,8 +20,7 @@ func _ready() -> void:
 	
 	_on_PipeTentacles_Reset()
 	
-	if not tentacle_trigger.is_connected("body_entered", Callable(self, "_on_TentacleTrigger")):
-		tentacle_trigger.connect("body_entered", Callable(self, "_on_TentacleTrigger"))
+	Utilities.connect_to(tentacle_trigger.body_entered, _on_TentacleTrigger)
 	
 	randomize()
 

@@ -43,6 +43,7 @@ func _ready():
 		LevelData.ObstacleTypes.AMMO_UP: ammo_up
 	}
 
+
 func _physics_process(_delta):
 	global_position.x = camera.global_position.x + 960
 
@@ -92,16 +93,18 @@ func set_level(p_level: Level) -> void:
 	level_ready.emit(level)
 	next_beat()
 
+
 func _on_Beat_area_exit( area ):
 	if area.is_in_group("score") and not area.get_parent().get_parent() == half_group:
 		next_beat()
 		update_visualization.emit()
+
 
 func _on_HalfBeat_area_exit( area ):
 	if area.is_in_group("score") and not area.get_parent().get_parent() == half_group:
 		next_half_beat()
 		update_visualization.emit()
 
+
 func connect_tutorial_signal(object):
-	if not is_connected("update_visualization", Callable(object, "beat_countdown")):
-		connect("update_visualization", Callable(object, "beat_countdown"))
+	Utilities.connect_to(update_visualization, Callable(object, "beat_countdown"))

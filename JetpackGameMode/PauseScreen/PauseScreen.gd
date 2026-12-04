@@ -5,12 +5,12 @@ extends Node2D
 @export_file var level_select_path
 
 # class member variables go here, for example:
-var resume_btn
-var options_btn
-var level_select_btn
+var resume_btn: BasicGameButton
+var options_btn: BasicGameButton
+var level_select_btn: BasicGameButton
 var animator
 
-var last_focus
+var last_focus: BasicGameButton
 
 var game
 
@@ -27,13 +27,8 @@ func _ready():
 	
 	game = self.get_parent().get_parent()
 	
-	if not options_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		options_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	if not level_select_btn.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		level_select_btn.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	pass
+	Utilities.connect_to(options_btn.focus_entered, _on_focus_enter)
+	Utilities.connect_to(level_select_btn.focus_entered, _on_focus_enter)
 
 
 func _input(event):
