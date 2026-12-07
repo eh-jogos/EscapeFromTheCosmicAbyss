@@ -14,8 +14,10 @@ func _ready() -> void:
 	super()
 	_decay_backup = decay
 	_shaky_camera = _target as Camera2D
-	trauma_ended.connect(_on_trauma_ended)
-	trauma_started.connect(_on_trauma_started)
+	
+	Utilities.connect_to(trauma_started, _on_trauma_started)
+	Utilities.connect_to(trauma_ended, _on_trauma_ended)
+	
 	Global.continuous_shake_started.connect(_on_continuous_shake_started)
 	Global.continuous_shake_ended.connect(_on_continuous_shake_ended)
 
