@@ -9319,7 +9319,7 @@ _data = {
 }
 
 [sub_resource type="Environment" id="87"]
-background_mode = 4
+background_mode = 3
 background_canvas_max_layer = 10
 glow_enabled = true
 glow_levels/2 = 1.0
@@ -9903,29 +9903,21 @@ position = Vector2(0, 61)
 scale = Vector2(1, -1)
 script = null
 
-[node name="PointLight2D" type="PointLight2D" parent="ColorsMenuLayer"]
-light_mask = 1024
-blend_mode = 3
-range_layer_max = 10
-range_item_cull_mask = 1024
-shadow_item_cull_mask = 1024
-texture = ExtResource("238")
-offset = Vector2(960, 540)
-
 [node name="pallet" type="Sprite2D" parent="ColorsMenuLayer"]
 position = Vector2(726.482, 1314.87)
 texture = ExtResource("239")
 
-[node name="MenuRoot" type="Control" parent="ColorsMenuLayer"]
-layout_mode = 3
+[node name="MenuRoot" type="TextureRect" parent="ColorsMenuLayer"]
+clip_children = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("395_53xr2")
+texture = ExtResource("238")
 
-[node name="TextureFrame" type="TextureRect" parent="ColorsMenuLayer/MenuRoot"]
+[node name="TextureFrame2" type="TextureRect" parent="ColorsMenuLayer/MenuRoot"]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -9946,6 +9938,7 @@ vertical_alignment = 1
 
 [node name="MenusBlock" type="Control" parent="ColorsMenuLayer/MenuRoot"]
 light_mask = 1024
+visibility_layer = 1024
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -9957,18 +9950,19 @@ offset_bottom = -201.0
 script = ExtResource("228")
 
 [node name="EnemyMenus" type="HBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock"]
-light_mask = 1024
 use_parent_material = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 4837.0
 offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 0
 theme_override_constants/separation = 0
 
 [node name="MenuWaves" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -9977,14 +9971,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -9993,25 +9985,25 @@ theme_type_variation = &"MediumText"
 text = "Waves"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionOutline" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Body"
 waves_part = "body"
 
 [node name="MenuTentacles" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10020,14 +10012,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuTentacles"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuTentacles/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10036,13 +10026,13 @@ theme_type_variation = &"MediumText"
 text = "Tentacles"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuTentacles/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionOutline" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuTentacles/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
@@ -10050,6 +10040,7 @@ category = "tentacles"
 selected_part = "tentacles_part"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuTentacles/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Body"
@@ -10058,7 +10049,6 @@ tentacles_part = "body"
 selected_part = "tentacles_part"
 
 [node name="MenuLaserEye" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10067,14 +10057,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10083,13 +10071,13 @@ theme_type_variation = &"MediumText"
 text = "Lase Eye"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionOutline" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
@@ -10097,6 +10085,7 @@ category = "laser_eye"
 selected_part = "laser_eye_part"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Body"
 category = "laser_eye"
@@ -10104,6 +10093,7 @@ laser_eye_part = "body"
 selected_part = "laser_eye_part"
 
 [node name="OptionEye" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Eye"
 category = "laser_eye"
@@ -10111,6 +10101,7 @@ laser_eye_part = "eye"
 selected_part = "laser_eye_part"
 
 [node name="OptionWarning1" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Warning 1"
 category = "laser_eye"
@@ -10118,6 +10109,7 @@ laser_eye_part = "warning1"
 selected_part = "laser_eye_part"
 
 [node name="OptionWarning2" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Warning 2"
 category = "laser_eye"
@@ -10125,6 +10117,7 @@ laser_eye_part = "warning2"
 selected_part = "laser_eye_part"
 
 [node name="OptionWarning3" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Warning 3"
 category = "laser_eye"
@@ -10133,6 +10126,7 @@ selected_part = "laser_eye_part"
 
 [node name="OptionLaserBorders" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
 visible = false
+light_mask = 1
 layout_mode = 2
 description = "Laser Borders"
 category = "laser_eye"
@@ -10141,6 +10135,7 @@ selected_part = "laser_eye_part"
 
 [node name="OptionLaserCore" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuLaserEye/List/Buttons" instance=ExtResource("231")]
 visible = false
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Laser Core"
@@ -10149,7 +10144,6 @@ laser_eye_part = "laser_core"
 selected_part = "laser_eye_part"
 
 [node name="MenuBgBoss" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10158,14 +10152,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10174,13 +10166,13 @@ theme_type_variation = &"MediumText"
 text = "Boss Intro"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionEye" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Eye"
@@ -10188,6 +10180,7 @@ category = "bg_boss"
 selected_part = "bg_boss_part"
 
 [node name="OptionIris" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Iris"
 category = "bg_boss"
@@ -10195,6 +10188,7 @@ bg_boss_part = "iris"
 selected_part = "bg_boss_part"
 
 [node name="OptionMouth" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Mouth"
 category = "bg_boss"
@@ -10202,6 +10196,7 @@ bg_boss_part = "mouth"
 selected_part = "bg_boss_part"
 
 [node name="OptionTeeth" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuBgBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Teeth"
@@ -10210,7 +10205,6 @@ bg_boss_part = "teeth"
 selected_part = "bg_boss_part"
 
 [node name="MenuMidBoss" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10219,14 +10213,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10235,13 +10227,13 @@ theme_type_variation = &"MediumText"
 text = "Boss Catching Up"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionOutline" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
@@ -10249,6 +10241,7 @@ category = "mid_bg_boss"
 selected_part = "mid_bg_boss_part"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Body"
 category = "mid_bg_boss"
@@ -10256,6 +10249,7 @@ mid_bg_boss_part = "body"
 selected_part = "mid_bg_boss_part"
 
 [node name="OptionTeeth" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Teeth"
 category = "mid_bg_boss"
@@ -10263,6 +10257,7 @@ mid_bg_boss_part = "teeth"
 selected_part = "mid_bg_boss_part"
 
 [node name="OptionEye" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Eye"
 category = "mid_bg_boss"
@@ -10270,6 +10265,7 @@ mid_bg_boss_part = "eye"
 selected_part = "mid_bg_boss_part"
 
 [node name="OptionIris" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Iris"
@@ -10278,7 +10274,6 @@ mid_bg_boss_part = "iris"
 selected_part = "mid_bg_boss_part"
 
 [node name="MenuFinalBoss" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10287,14 +10282,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10303,13 +10296,13 @@ theme_type_variation = &"MediumText"
 text = "Final Boss 1/2"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionOutline" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
@@ -10317,6 +10310,7 @@ category = "final_boss"
 selected_part = "final_boss_part"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Body"
 category = "final_boss"
@@ -10324,6 +10318,7 @@ final_boss_part = "body"
 selected_part = "final_boss_part"
 
 [node name="OptionEye" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Eye"
 category = "final_boss"
@@ -10331,6 +10326,7 @@ final_boss_part = "eye"
 selected_part = "final_boss_part"
 
 [node name="OptionIris" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Iris"
 category = "final_boss"
@@ -10338,6 +10334,7 @@ final_boss_part = "iris"
 selected_part = "final_boss_part"
 
 [node name="OptionTongue" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Tongue"
 category = "final_boss"
@@ -10345,6 +10342,7 @@ final_boss_part = "tongue"
 selected_part = "final_boss_part"
 
 [node name="OptionTeeth" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Teeth"
 category = "final_boss"
@@ -10352,6 +10350,7 @@ final_boss_part = "teeth"
 selected_part = "final_boss_part"
 
 [node name="OptionGum" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Gum"
@@ -10360,7 +10359,6 @@ final_boss_part = "gengiva"
 selected_part = "final_boss_part"
 
 [node name="MenuFinalBoss1" type="MarginContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus"]
-light_mask = 1024
 use_parent_material = true
 custom_minimum_size = Vector2(806, 0)
 layout_mode = 2
@@ -10369,14 +10367,12 @@ theme_override_constants/margin_right = 100
 script = ExtResource("229")
 
 [node name="List" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -10385,13 +10381,13 @@ theme_type_variation = &"MediumText"
 text = "Final Boss 2/2"
 
 [node name="Buttons" type="VBoxContainer" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List"]
-light_mask = 1024
 use_parent_material = true
 layout_mode = 2
 mouse_filter = 0
 theme_override_constants/separation = 20
 
 [node name="OptionWarning1" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Warning 1"
 category = "final_boss"
@@ -10399,6 +10395,7 @@ final_boss_part = "warning1"
 selected_part = "final_boss_part"
 
 [node name="OptionWarning2" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 description = "Warning 2"
 category = "final_boss"
@@ -10406,6 +10403,7 @@ final_boss_part = "warning2"
 selected_part = "final_boss_part"
 
 [node name="OptionWarning3" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List/Buttons" instance=ExtResource("231")]
+light_mask = 1
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
 description = "Warning 3"
@@ -10415,6 +10413,7 @@ selected_part = "final_boss_part"
 
 [node name="OptionLaserBorders" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List/Buttons" instance=ExtResource("231")]
 visible = false
+light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
 description = "Laser Borders"
@@ -10424,6 +10423,7 @@ selected_part = "final_boss_part"
 
 [node name="OptionLaserCore" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1/List/Buttons" instance=ExtResource("231")]
 visible = false
+light_mask = 1
 layout_mode = 2
 description = "Laser Core"
 category = "final_boss"

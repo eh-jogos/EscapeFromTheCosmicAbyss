@@ -38,12 +38,15 @@ func _process(_delta):
 	
 	var has_color_changed = false
 	
-	has_color_changed = _handle_color_input("hue", true)
-	has_color_changed = _handle_color_input("saturation")
-	has_color_changed = _handle_color_input("value")
+	has_color_changed = (
+			_handle_color_input("hue", true)
+			or _handle_color_input("saturation")
+			or _handle_color_input("value")
+	)
 	
 	if has_color_changed:
-		color_changed.emit()
+		print("new_color: %s"%[color])
+		color_changed.emit(color)
 	
 	if Input.is_action_just_pressed("ui_accept"):
 		_popup.hide()
