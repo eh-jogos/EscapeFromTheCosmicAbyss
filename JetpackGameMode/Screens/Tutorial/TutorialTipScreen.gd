@@ -29,7 +29,7 @@ func _ready():
 	_tip_selector.seek(0, true)
 	set_process_input(false)
 	
-	if get_tree().current_scene == self:
+	if Utilities.is_standalone_run_for(self):
 		_tip_selector.play("TipScreen_%s"%[_debug_tip_number])
 
 

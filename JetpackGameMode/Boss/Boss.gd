@@ -31,7 +31,7 @@ func _ready():
 	animator.seek(0, true)
 	set_physics_process(true)
 	
-	if get_tree().current_scene == self:
+	if Utilities.is_standalone_run_for(self):
 		animator.play("entrance")
 
 
