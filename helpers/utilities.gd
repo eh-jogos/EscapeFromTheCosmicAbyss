@@ -16,6 +16,11 @@ static func disconnect_from(p_signal: Signal, p_callback: Callable) -> void:
 		p_signal.disconnect(p_callback)
 
 
+static func is_standalone_run_for(p_node: Node) -> bool:
+	var value: bool = p_node.get_tree().current_scene == p_node
+	return value
+
+
 #region Array Helpers -----------------------------------------------------------------------------
 
 static func sum_array(p_total: int, p_current: int) -> int:

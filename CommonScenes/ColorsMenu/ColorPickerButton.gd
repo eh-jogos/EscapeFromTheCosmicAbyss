@@ -3,27 +3,26 @@ extends ColorPickerButton
 var category = ""
 var selected_part = ""
 
+var _main_hbox_container: HBoxContainer
+var _value_saturation_box: Control
+var _hue_column: Control
+
 @onready var _popup: PopupPanel = get_popup()
 @onready var _picker: ColorPicker = get_picker()
+@onready var _picker_margin_container: MarginContainer = _picker.get_child(0, true)
 @onready var _button_area : Button = get_node("ButtonArea")
 
 func _ready():
-	_popup.transient = true
-	_popup.mouse_passthrough = true
+	_main_hbox_container = _picker_margin_container.get_child(0, true).get_child(0, true)
+	_value_saturation_box = _main_hbox_container.get_child(0, true)
+	_hue_column = _main_hbox_container.get_child(2, true)
 	
-	print("is mouse_passthrough? %s"%[_popup.mouse_passthrough])
 	_name_color_picker_elements()
 	_set_color_picker_appearence()
+	_connect_signals()
 	
-	connect("color_changed", Callable(self, "_on_color_changed"))
-	connect("focus_entered", Callable(self, "_on_focus_entered"))
-	connect("focus_exited", Callable(self, "_on_focus_exited"))
-	
-	_popup.about_to_popup.connect(_on_popup_about_to_open)
-	_popup.connect("popup_hide", Callable(self, "_on_popup_hide"))
-	_popup.connect("visibility_changed", Callable(self, "_on_backpanel_visibility_changed"))
-	
-	Global.connect("reset_color_pickers", Callable(self, "_on_Global_reset_color_pickers"))
+	if Utilities.is_standalone_run_for(owner):
+		grab_focus()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -39,7 +38,7 @@ func _process(_delta):
 	
 	var has_color_changed = false
 	
-	has_color_changed = _handle_color_input("hue")
+	has_color_changed = _handle_color_input("hue", true)
 	has_color_changed = _handle_color_input("saturation")
 	has_color_changed = _handle_color_input("value")
 	
@@ -52,6 +51,16 @@ func _process(_delta):
 
 func set_current_color():
 	color = Global.savedata.colors[category][selected_part]
+
+
+func _connect_signals() -> void:
+	Utilities.connect_to(color_changed, _on_color_changed)
+	Utilities.connect_to(focus_entered, _on_focus_entered)
+	Utilities.connect_to(focus_exited, _on_focus_exited)
+	Utilities.connect_to(_popup.about_to_popup, _on_popup_about_to_open)
+	Utilities.connect_to(_popup.popup_hide, _on_popup_hide)
+	Utilities.connect_to(_popup.visibility_changed, _on_backpanel_visibility_changed)
+	Utilities.connect_to(Global.reset_color_pickers, _on_Global_reset_color_pickers)
 
 
 func _on_color_changed(color):
@@ -94,7 +103,7 @@ func _on_ButtonArea_mouse_enter():
 	grab_focus()
 
 
-func _handle_color_input(hsv_option: String) -> bool:
+func _handle_color_input(hsv_option: String, should_wrap := false) -> bool:
 	var has_color_changed = false
 	var action_up: String = ""
 	var action_down: String = ""
@@ -120,60 +129,46 @@ func _handle_color_input(hsv_option: String) -> bool:
 	
 	if Input.is_action_pressed(action_up):
 		var strength = Input.get_action_strength(action_up)
-		color[color_string] = clamp(color[color_string] + 0.01 * abs(strength), 0.0, 1.0)
-		print("color.%s changed: %s | strength: %s"%[color_string, color[color_string], strength])
+		color[color_string] = color[color_string] + 0.01 * abs(strength)
 		has_color_changed = true
 	elif Input.is_action_pressed(action_down):
 		var strength = Input.get_action_strength(action_down)
-		color[color_string] = clamp(color[color_string] - 0.01 * abs(strength), 0.0, 1.0)
-		print("color.%s changed: %s | strength: %s"%[color_string, color[color_string], strength])
+		color[color_string] = color[color_string] - 0.01 * abs(strength)
 		has_color_changed = true
+	
+	if should_wrap:
+		color[color_string] = fposmod(color[color_string], 1.0)
+	else:
+		color[color_string] = clamp(color[color_string], 0.0, 1.0)
 	
 	return has_color_changed
 
 
 func _on_Cooldown_timeout():
-	#print("Active Again")
 	_button_area.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 func _set_color_picker_appearence() -> void:
+	const VALUE_BOX_SIZE = Vector2.ONE * 400.0
+	const HUE_COLUMN_WIDTH = Vector2(50.0, 0.0)
 	_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_picker.presets_visible = false
 	_picker.sliders_visible = false
 	_picker.hex_visible = false
 	_picker.sampler_visible = false
 	_picker.color_modes_visible = false
-	#color_preview_line.hide()
-	#sliders_container.hide()
-	#presets_line.hide()
-	#separator1.hide()
-	#separator2.hide()
-	#
-	#hue_slider.set_custom_minimum_size(Vector2(40,0))
-	_popup.min_size = Vector2.ONE * 400
+	_value_saturation_box.custom_minimum_size = VALUE_BOX_SIZE
+	_hue_column.custom_minimum_size = HUE_COLUMN_WIDTH
 
 
 func _name_color_picker_elements() -> void:
 	# I'm doing this just to help with debugging
 	_popup.name = "BackPanel"
-	#color_picker_container.name = "ColorPickerContainer"
-	#color_choose_line.name = "ColorChooseLine"
-	#saturation_value_square.name = "SVSquare"
-	#hue_slider.name = "HueSlider"
-	#color_preview_line.name = "ColorPreviewLine"
-	#color_preview.name = "ColorPreview"
-	#color_pick_button.name = "ColorPickButton"
-	#sliders_container.name = "SlidersContainer"
-	#red_slider_line.name = "RedSliderLine"
-	#green_slider_line.name = "GreenSliderLine"
-	#blue_slider_line.name = "BlueSliderLine"
-	#slider_separator_line.name = "SeparatorLine"
-	#hsv_mode_option.name = "HSVModeOption"
-	#raw_mode_option.name = "RawModeOption"
-	#toggle_output_button.name = "ToggleOutputFormatButton"
-	#hex_code_line_edit.name = "HexCodeLineEdit"
-	#presets_line.name = "PresetsLine"
+	_picker.name = "ColorPicker"
+	_picker_margin_container.name = "PickerMarginContainer"
+	_main_hbox_container.name = "MainContainer"
+	_value_saturation_box.name = "ValueSaturationBox"
+	_hue_column.name = "HueColumn"
 
 
 func _on_backpanel_visibility_changed():
