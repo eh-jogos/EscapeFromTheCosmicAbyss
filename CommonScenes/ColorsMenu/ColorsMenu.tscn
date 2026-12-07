@@ -9994,12 +9994,14 @@ theme_override_constants/separation = 20
 light_mask = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../../../NavButtons/Exit")
+focus_previous = NodePath("../../../../../../NavButtons/Exit")
 description = "Outline"
 
 [node name="OptionBody" parent="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuWaves/List/Buttons" instance=ExtResource("231")]
 light_mask = 1
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../../../../../../NavButtons/Exit")
+focus_neighbor_top = NodePath("../OptionOutline")
+focus_previous = NodePath("../OptionOutline")
 description = "Body"
 waves_part = "body"
 
@@ -10430,32 +10432,6 @@ category = "final_boss"
 final_boss_part = "laser_core"
 selected_part = "final_boss_part"
 
-[node name="ArrowRight" type="TextureButton" parent="ColorsMenuLayer/MenuRoot/MenusBlock"]
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -35.0
-offset_bottom = -35.0
-texture_normal = ExtResource("232")
-texture_pressed = ExtResource("233")
-texture_hover = ExtResource("234")
-script = ExtResource("235")
-
-[node name="ArrowLeft" type="TextureButton" parent="ColorsMenuLayer/MenuRoot/MenusBlock"]
-layout_mode = 0
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -35.5
-offset_bottom = -35.5
-scale = Vector2(-1, 1)
-texture_normal = ExtResource("232")
-texture_pressed = ExtResource("233")
-texture_hover = ExtResource("234")
-script = ExtResource("235")
-
 [node name="NavButtons" type="HBoxContainer" parent="ColorsMenuLayer/MenuRoot"]
 layout_mode = 0
 offset_left = 1300.0
@@ -10499,6 +10475,38 @@ pressed_sfx = "Confirm"
 
 [node name="LegendColorPicker" parent="ColorsMenuLayer/MenuRoot" instance=ExtResource("406")]
 
+[node name="ArrowRight" type="TextureButton" parent="ColorsMenuLayer"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_bottom = 23.5
+texture_normal = ExtResource("232")
+texture_pressed = ExtResource("233")
+texture_hover = ExtResource("234")
+script = ExtResource("235")
+
+[node name="ArrowLeft" type="TextureButton" parent="ColorsMenuLayer"]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -657.0
+offset_top = -12.0
+offset_right = -639.0
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(-1, 1)
+texture_normal = ExtResource("232")
+texture_pressed = ExtResource("233")
+texture_hover = ExtResource("234")
+script = ExtResource("235")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("87")
 
@@ -10510,8 +10518,8 @@ environment = SubResource("87")
 [connection signal="activated" from="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuMidBoss" to="." method="_on_MenuMidBoss_activated"]
 [connection signal="activated" from="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss" to="." method="_on_MenuFinalBoss_activated"]
 [connection signal="activated" from="ColorsMenuLayer/MenuRoot/MenusBlock/EnemyMenus/MenuFinalBoss1" to="." method="_on_MenuFinalBoss1_activated"]
-[connection signal="pressed" from="ColorsMenuLayer/MenuRoot/MenusBlock/ArrowRight" to="ColorsMenuLayer/MenuRoot/MenusBlock" method="_on_ArrowRight_pressed"]
-[connection signal="pressed" from="ColorsMenuLayer/MenuRoot/MenusBlock/ArrowLeft" to="ColorsMenuLayer/MenuRoot/MenusBlock" method="_on_ArrowLeft_pressed"]
 [connection signal="pressed" from="ColorsMenuLayer/MenuRoot/NavButtons/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="pressed" from="ColorsMenuLayer/MenuRoot/NavButtons/Reset" to="." method="_on_Reset_pressed"]
 [connection signal="pressed" from="ColorsMenuLayer/MenuRoot/NavButtons/ResetDefaults" to="." method="_on_ResetDefaults_pressed"]
+[connection signal="pressed" from="ColorsMenuLayer/ArrowRight" to="ColorsMenuLayer/MenuRoot/MenusBlock" method="_on_ArrowRight_pressed"]
+[connection signal="pressed" from="ColorsMenuLayer/ArrowLeft" to="ColorsMenuLayer/MenuRoot/MenusBlock" method="_on_ArrowLeft_pressed"]

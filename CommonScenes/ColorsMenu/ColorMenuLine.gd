@@ -1,4 +1,5 @@
 @tool
+class_name ColorMenuLine
 extends HBoxContainer
 
 @export var description: String = "": set = _set_description
@@ -22,17 +23,12 @@ extends HBoxContainer
 		var selected_part = "waves_part": set = _set_selected_part
 
 
-var color_picker = null
+var main_button: ColorPickerButton = null
 var description_label = null
 
 func _ready():
-	color_picker = get_node("ColorPickerButton")
+	main_button = get_node("ColorPickerButton")
 	description_label = get_node("ColorPickerButton/Description")
-	
-	var focus_top = "../".path_join(get_focus_neighbor(SIDE_TOP))
-	var focus_bottom = "../".path_join(get_focus_neighbor(SIDE_BOTTOM))
-	color_picker.set_focus_neighbor(SIDE_TOP, focus_top)
-	color_picker.set_focus_neighbor(SIDE_BOTTOM, focus_bottom)
 	
 	description = description
 	category = category
@@ -41,13 +37,13 @@ func _ready():
 
 func enable_buttons() -> void:
 	var button_area = $ColorPickerButton/ButtonArea
-	color_picker.mouse_filter = Control.MOUSE_FILTER_STOP
+	main_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	button_area.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 func disable_buttons() -> void:
 	var button_area = $ColorPickerButton/ButtonArea
-	color_picker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	main_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
@@ -61,18 +57,18 @@ func _set_description(value):
 
 func _set_category(value):
 	category = value
-	if Engine.is_editor_hint() or color_picker == null:
+	if Engine.is_editor_hint() or main_button == null:
 		return
 	
-	color_picker.category = category
+	main_button.category = category
 
 
 func _set_selected_part(value):
 	selected_part = value
-	if Engine.is_editor_hint() or color_picker == null:
+	if Engine.is_editor_hint() or main_button == null:
 		return
 	
 	var actual_part = get(selected_part)
 	print_debug(actual_part)
-	color_picker.selected_part = actual_part
-	color_picker.set_current_color()
+	main_button.selected_part = actual_part
+	main_button.set_current_color()

@@ -128,12 +128,8 @@ func is_valid_mouse_mode(value: int) -> bool:
 
 
 func push_invalid_mouse_mode_error(value: int) -> void:
-	push_error("Invalid mouse mode: %s | It must be one of: %s %s %s %s"%[
-				value,
-				MouseModes.CAPTURED,
-				MouseModes.CONFINED,
-				MouseModes.HIDDEN,
-				MouseModes.VISIBLE
+	push_error("Invalid mouse mode: %s | It must be one of: %s"%[
+				value, MouseModes.keys()
 		])
 	assert(false)
 
