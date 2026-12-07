@@ -27,6 +27,9 @@ enum MouseModes {
 @export var _inactive_mouse_mode := MouseModes.CAPTURED : set = _set_inactive_mouse_mode
 
 @export var _should_log: = false
+
+var _is_out_of_window := false
+
 @onready var _timer: Timer = $MousePointerTimer
 
 ### ---------------------------------------
@@ -40,6 +43,7 @@ func _notification(what: int) -> void:
 			if _should_log:
 				print("Mouse OUT!")
 			
+			_is_out_of_window = true
 			enabled = false
 			if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -49,6 +53,8 @@ func _notification(what: int) -> void:
 			
 			if Input.mouse_mode != _active_mouse_mode:
 				Input.mouse_mode = _active_mouse_mode as Input.MouseMode
+			
+			_is_out_of_window = false
 			enabled = true
 
 
@@ -78,6 +84,9 @@ func _process(_delta: float) -> void:
 ### Private Methods -----------------------
 
 func _set_enabled(p_value: bool) -> void:
+	if _is_out_of_window:
+		p_value = false
+	
 	enabled = p_value
 	set_process(enabled)
 	
@@ -115,8 +124,7 @@ func _set_inactive_mouse_mode(value: MouseModes) -> void:
 
 
 func is_valid_mouse_mode(value: int) -> bool:
-	return value == MouseModes.CAPTURED or value == MouseModes.CONFINED \
-			or value == MouseModes.HIDDEN or value == MouseModes.VISIBLE
+	return MouseModes.values().has(value)
 
 
 func push_invalid_mouse_mode_error(value: int) -> void:
