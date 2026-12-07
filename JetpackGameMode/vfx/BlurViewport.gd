@@ -11,7 +11,7 @@ func _set_blur_amount(value: float) -> void:
 	blur_amount = value
 	
 	if not is_inside_tree():
-		await self.ready
+		await ready
 	
 	blur_y_shader.set_shader_parameter("blur_scale", Vector2(0, blur_amount))
 	blur_x_shader.set_shader_parameter("blur_scale", Vector2(blur_amount, 0))

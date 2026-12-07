@@ -167,7 +167,7 @@ func show_pre_game():
 	else:
 		print("ERROR | Invalid game mode: %s"%[game_mode])
 	
-	self.get_tree().set_pause(true)
+	get_tree().set_pause(true)
 
 
 func load_story_pregame():

@@ -42,11 +42,11 @@ func change_sfx_volume(direction):
 
 
 func _set_text_value(value):
-	self.set_text("Sounds Volume: %s"%[value])
+	set_text("Sounds Volume: %s"%[value])
 
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")

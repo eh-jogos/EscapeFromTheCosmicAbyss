@@ -17,8 +17,8 @@ var energy = 0
 const MAX_SHIELD = 3
 
 func _ready():
-	player = self.get_parent()
-	shield_animator = self.get_node("ShieldAnimator")
+	player = get_parent()
+	shield_animator = get_node("ShieldAnimator")
 	
 	shield_animator.play("disabled")
 

@@ -11,4 +11,4 @@ func print_time(runtime):
 	var minutes = int(runtime/60)
 	var seconds = int(runtime%60)
 	
-	self.set_text("%02d:%02d"%[minutes,seconds])
+	set_text("%02d:%02d"%[minutes,seconds])

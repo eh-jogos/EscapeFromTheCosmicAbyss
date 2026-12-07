@@ -26,7 +26,7 @@ func _ready():
 	randomize()
 
 func initialize_node_variables():
-	tentacle_pipe = self.get_parent()
+	tentacle_pipe = get_parent()
 	collision_top = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleTopStatic")
 	collision_bottom = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic")
 	tentacle_position = tentacle_pipe.get_node("TentaclePath/TentaclePosition")
@@ -36,7 +36,7 @@ func initialize_node_variables():
 	animation2 = tentacle_pipe.get_node("AnimationPlayer2")
 	
 	tentacle_trigger = \
-			self.get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
+			get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
 #	print(tentacle_trigger.get_name())
 
 

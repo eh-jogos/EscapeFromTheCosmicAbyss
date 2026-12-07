@@ -15,9 +15,9 @@ func _ready():
 	fullscreen = Global.savedata["options"]["fullscreen"]
 	
 	if fullscreen:
-		self.set_text("Fullscreen: On")
+		set_text("Fullscreen: On")
 	else:
-		self.set_text("Fullscreen: Off")
+		set_text("Fullscreen: Off")
 	
 
 
@@ -34,18 +34,18 @@ func change_screen_mode():
 		fullscreen = ((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN))
 		Global.update_option_fullscreen(fullscreen)
 		
-		self.set_text("Fullscreen: Off")
+		set_text("Fullscreen: Off")
 		#print("OFF")
 	else:
 		get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (true) else Window.MODE_WINDOWED
 		fullscreen = ((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN))
 		Global.update_option_fullscreen(fullscreen)
 		
-		self.set_text("Fullscreen: On")
+		set_text("Fullscreen: On")
 		#print("ON")
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")

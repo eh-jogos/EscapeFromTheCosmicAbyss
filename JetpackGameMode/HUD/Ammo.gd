@@ -3,19 +3,19 @@ extends Control
 var animation
 
 func _ready():
-	animation = self.get_node("AnimationPlayer")
+	animation = get_node("AnimationPlayer")
 	pass
 
 func used():
 	animation.play("shoot")
 	await animation.animation_finished
-	self.queue_free()
+	queue_free()
 
 func play_intro():
 	animation.play("intro")
-	self.show()
+	show()
 
 func reset_anim():
-	self.hide()
+	hide()
 	animation.assigned_animation = "intro"
 	animation.seek(0.0,true)

@@ -16,7 +16,7 @@ func _ready():
 	arrows_highlight = get_node("ArrowsIndicator")
 	
 	track = Global.savedata["options"]["track"]
-	self.set_text("BGM: "+track)
+	set_text("BGM: "+track)
 
 
 func _input(event):
@@ -52,14 +52,14 @@ func change_bgm_track(direction):
 				next_index = track_values.size()-1
 		
 		track = track_values[next_index]
-		self.set_text("BGM: "+track)
+		set_text("BGM: "+track)
 		#print("Next Index: %s | Track Value: %s"%[next_index, track])
 		
 		SoundManager.preview_bgm(track)
 		Global.update_option_track(track)
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")

@@ -17,15 +17,15 @@ var game
 func _ready():
 	set_process_input(true)
 	
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	
-	resume_btn = self.get_node("ButtonsBlock/Resume")
+	resume_btn = get_node("ButtonsBlock/Resume")
 #	resume_btn.grab_focus()
 	
-	options_btn = self.get_node("ButtonsBlock/Options")
-	level_select_btn = self.get_node("ButtonsBlock/LevelSelect")
+	options_btn = get_node("ButtonsBlock/Options")
+	level_select_btn = get_node("ButtonsBlock/LevelSelect")
 	
-	game = self.get_parent().get_parent()
+	game = get_parent().get_parent()
 	
 	Utilities.connect_to(options_btn.focus_entered, _on_focus_enter)
 	Utilities.connect_to(level_select_btn.focus_entered, _on_focus_enter)
@@ -42,7 +42,7 @@ func _input(event):
 func pause_game():
 	game.set_game_state("Pause")
 	game.hud_animator.play("fade_out")
-	self.show()
+	show()
 	get_tree().set_pause(true)
 	
 	if game.game_mode != "story":
@@ -70,7 +70,7 @@ func resume_game():
 	animator.play("fade out")
 	await animator.animation_finished
 	
-	self.hide()
+	hide()
 	get_tree().set_pause(false)
 	game.player_reset_y()
 	#SoundManager.pause_bgm()
@@ -98,7 +98,7 @@ func _on_options_pressed():
 	animator.play("fade out")
 	await animator.animation_finished
 	
-	self.hide()
+	hide()
 	
 	ScreenManager.load_above(path, last_focus, self)
 	SoundManager.pause_bgm()
@@ -110,7 +110,7 @@ func _on_focus_enter():
 	
 	#print("FOCUS GRABBED")
 	if not visible:
-		self.show()
+		show()
 		animator.play_backwards("fade out")
 		await animator.animation_finished
 		
@@ -128,7 +128,7 @@ func _on_LevelSelect_pressed():
 	animator.play("fade out")
 	await animator.animation_finished
 	
-	self.hide()
+	hide()
 	
 	ScreenManager.load_above(path, last_focus, self)
 

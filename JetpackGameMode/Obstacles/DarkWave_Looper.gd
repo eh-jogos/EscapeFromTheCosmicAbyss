@@ -5,9 +5,9 @@ var game
 var darkwave_brain
 
 func _ready():
-	end_point = self.get_node("EndPoint")
-	game = self.get_tree().get_root().get_node("JetpackGame")
-	darkwave_brain = self.get_node("DarkWaveBrain")
+	end_point = get_node("EndPoint")
+	game = get_tree().get_root().get_node("JetpackGame")
+	darkwave_brain = get_node("DarkWaveBrain")
 	
 #	print(game.camera.get_name())
 	
@@ -15,13 +15,13 @@ func _ready():
 	pass
 
 func _process(_delta):
-#	print("Global Pos: %s | Offset: %s"%[self.global_position, end_point.position.x-camera.position.x])
+#	print("Global Pos: %s | Offset: %s"%[global_position, end_point.position.x-camera.position.x])
 	var limit = end_point.global_position.x-(game.camera.position.x-1920/2)
 	
 	if limit < 0:
 #		print("Move Sprite!")
-		var new_pos = Vector2(self.position.x + (2*(790+790+790)), self.position.y)
-		self.position = new_pos
+		var new_pos = Vector2(position.x + (2*(790+790+790)), position.y)
+		position = new_pos
 	pass
 
 

@@ -27,7 +27,7 @@ func has_profile(profile_name : String) -> bool:
 		push_error("Undefined input profile of name: %s"%[profile_name])
 		assert(false)
 	
-	if self.get(profile_name).size() == 0:
+	if get(profile_name).size() == 0:
 		push_warning("Profile %s is empty! Is that intentional?"%[profile_name])
 	
 	return profile_found

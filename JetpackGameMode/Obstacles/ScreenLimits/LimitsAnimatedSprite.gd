@@ -1,7 +1,7 @@
 extends AnimatedSprite2D
 
 func _ready():
-	self.play()
+	play()
 	add_to_group("interactive_color")
 	colors_changed()
 	pass

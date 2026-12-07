@@ -59,9 +59,9 @@ func unlock_levels():
 
 func _ready():
 	level_buttons = get_node("Map/LevelButtons")
-	map_animator = self.get_node("Map/AnimationPlayer")
+	map_animator = get_node("Map/AnimationPlayer")
 	
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	animator.assigned_animation = "base"
 	animator.seek(0, true)
 	
