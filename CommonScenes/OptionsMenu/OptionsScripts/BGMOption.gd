@@ -9,19 +9,14 @@ var arrows_highlight
 func _ready():
 	set_process_input(false)
 	
-	if not self.is_connected("mouse_entered", Callable(self, "_on_mouse_enter")):
-		self.connect("mouse_entered", Callable(self, "_on_mouse_enter"))
-	
-	if not self.is_connected("focus_entered", Callable(self, "_on_focus_enter")):
-		self.connect("focus_entered", Callable(self, "_on_focus_enter"))
-	
-	if not self.is_connected("focus_exited", Callable(self, "_on_focus_exit")):
-		self.connect("focus_exited", Callable(self, "_on_focus_exit"))
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 	
 	arrows_highlight = get_node("ArrowsIndicator")
 	
 	track = Global.savedata["options"]["track"]
-	self.set_text("BGM: "+track)
+	set_text("BGM: "+track)
 
 
 func _input(event):
@@ -57,14 +52,14 @@ func change_bgm_track(direction):
 				next_index = track_values.size()-1
 		
 		track = track_values[next_index]
-		self.set_text("BGM: "+track)
+		set_text("BGM: "+track)
 		#print("Next Index: %s | Track Value: %s"%[next_index, track])
 		
 		SoundManager.preview_bgm(track)
 		Global.update_option_track(track)
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")

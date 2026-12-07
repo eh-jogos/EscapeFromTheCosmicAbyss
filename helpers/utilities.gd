@@ -4,6 +4,18 @@ extends RefCounted
 ## Helper to where we declare useful static functions that can be used from anywhere
 
 
+static func connect_to(p_signal: Signal, p_callback: Callable, p_flags: int = 0) -> void:
+	if not p_signal.is_connected(p_callback):
+		var error := p_signal.connect(p_callback, p_flags)
+		if error != OK:
+			push_error("Couldn't connect %s to %. Error code: %s"%[p_callback, p_signal, error])
+
+
+static func disconnect_from(p_signal: Signal, p_callback: Callable) -> void:
+	if p_signal.is_connected(p_callback):
+		p_signal.disconnect(p_callback)
+
+
 #region Array Helpers -----------------------------------------------------------------------------
 
 static func sum_array(p_total: int, p_current: int) -> int:

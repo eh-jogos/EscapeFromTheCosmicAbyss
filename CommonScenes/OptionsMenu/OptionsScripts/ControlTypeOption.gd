@@ -17,8 +17,8 @@ extends BaseArrowsButton
 
 func _ready():
 	super()
-	JoypadSupport.connect("joypad_connected", Callable(self, "_on_JoypadSupport_joypad_connected"))
-	JoypadSupport.connect("joypad_disconnected", Callable(self, "_on_JoypadSupport_joypad_disconnected"))
+	Utilities.connect_to(JoypadSupport.joypad_connected, _on_JoypadSupport_joypad_connected)
+	Utilities.connect_to(JoypadSupport.joypad_disconnected, _on_JoypadSupport_joypad_disconnected)
 	
 	if JoypadSupport.get_joypad_type() == JS_JoypadIdentifier.JoyPads.NO_JOYPAD:
 		animator.play("keyboard_menu")

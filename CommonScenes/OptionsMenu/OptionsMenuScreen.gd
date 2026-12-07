@@ -13,7 +13,9 @@ func _ready():
 	
 	animator.play("open")
 	
-	ScreenManager.connect("mid_transition_reached", Callable(self, "_on_ScreenManager_mid_transition_reached"))
+	Utilities.connect_to(
+			ScreenManager.mid_transition_reached, _on_ScreenManager_mid_transition_reached
+	)
 	
 	if OS.is_debug_build():
 		_toggle_debug_menu(true)

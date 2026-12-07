@@ -26,8 +26,9 @@ func _ready():
 				"JoypadSupport is or it's equivalent.1")
 		assert(false)
 	
-	JoypadSupport.connect("joypad_connected", Callable(self, "_on_JoypadSupport_joypad_connected"))
-	JoypadSupport.connect("joypad_disconnected", Callable(self, "_on_JoypadSupport_joypad_disconnected"))
+	Utilities.connect_to(JoypadSupport.joypad_connected, _on_JoypadSupport_joypad_connected)
+	Utilities.connect_to(JoypadSupport.joypad_disconnected, _on_JoypadSupport_joypad_disconnected)
+	
 	_update_joypad_name()
 
 

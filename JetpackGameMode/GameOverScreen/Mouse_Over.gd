@@ -12,5 +12,5 @@ func _ready():
 
 func _on_mouse_enter():
 	print("MouseEnter!")
-	self.grab_focus()
+	grab_focus()
 	pass # replace with function body

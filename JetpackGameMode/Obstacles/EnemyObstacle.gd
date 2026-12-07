@@ -6,7 +6,7 @@ var pipe_brain
 signal die
 
 func _ready():
-	pipe_brain = self.get_node("../../../PipeBrain")
+	pipe_brain = get_node("../../../PipeBrain")
 	pass
 
 func kill_player(offset):

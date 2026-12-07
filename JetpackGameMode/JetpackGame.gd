@@ -167,7 +167,7 @@ func show_pre_game():
 	else:
 		print("ERROR | Invalid game mode: %s"%[game_mode])
 	
-	self.get_tree().set_pause(true)
+	get_tree().set_pause(true)
 
 
 func load_story_pregame():
@@ -205,8 +205,9 @@ func game_start():
 	if not current_level.intro_cutscene.is_empty() and not Global.is_retry:
 		set_game_state("Cutscene")
 		ScreenManager.black_transition(current_level.intro_cutscene, null, self)
-		if not ScreenManager.scene_above_loaded.is_connected(_on_intro_cutscene_loaded):
-			ScreenManager.scene_above_loaded.connect(_on_intro_cutscene_loaded, CONNECT_ONE_SHOT)
+		Utilities.connect_to(
+				ScreenManager.scene_above_loaded, _on_intro_cutscene_loaded, CONNECT_ONE_SHOT
+		)
 	else:
 		start_countdown()
 
@@ -300,8 +301,7 @@ func load_level(level_choice: int, load_all = false, loop = false):
 				boss_node = parallax_background.set_background_bosses(boss_data)
 				
 			if boss_node != null:
-				if not object_spawner.is_connected("beat_spawned", Callable(boss_node, "_on_beat_spawned")):
-					object_spawner.connect("beat_spawned", Callable(boss_node, "_on_beat_spawned"))
+				Utilities.connect_to(object_spawner.beat_spawned, boss_node._on_beat_spawned)
 				active_background_bosses.append(boss_node)
 	
 	if game_mode == "arcade":
@@ -385,13 +385,13 @@ func is_last_stage():
 #region Private Methods ---------------------------------------------------------------------------
 
 func _on_intro_cutscene_loaded(loaded_cutscene: Cutscene):
-	if not loaded_cutscene.cutscene_ended.is_connected(_on_intro_cutscene_finished):
-		loaded_cutscene.cutscene_ended.connect(_on_intro_cutscene_finished, CONNECT_ONE_SHOT)
+	Utilities.connect_to(
+			loaded_cutscene.cutscene_ended, _on_intro_cutscene_finished, CONNECT_ONE_SHOT
+	)
 
 
 func _on_intro_cutscene_finished():
-	if not ScreenManager.transition_ended.is_connected(start_countdown):
-		ScreenManager.transition_ended.connect(start_countdown, CONNECT_ONE_SHOT)
+	Utilities.connect_to(ScreenManager.transition_ended, start_countdown, CONNECT_ONE_SHOT)
 
 
 func _on_scored(num):
@@ -450,8 +450,9 @@ func _on_ObstacleSpawner_level_end():
 		if not current_level.end_cutscene.is_empty():
 			set_game_state("Cutscene")
 			ScreenManager.black_transition(current_level.end_cutscene, null, self)
-			if not ScreenManager.scene_above_loaded.is_connected(_on_end_cutscene_loaded):
-				ScreenManager.scene_above_loaded.connect(_on_end_cutscene_loaded, CONNECT_ONE_SHOT)
+			Utilities.connect_to(
+					ScreenManager.scene_above_loaded, _on_end_cutscene_loaded, CONNECT_ONE_SHOT
+			)
 		else:
 			level_completed()
 	elif game_mode == "speedrun":
@@ -465,15 +466,16 @@ func _on_ObstacleSpawner_level_end():
 
 
 func _on_end_cutscene_loaded(loaded_cutscene: Cutscene):
-	if not loaded_cutscene.cutscene_ended.is_connected(_on_end_cutscene_finished):
-		loaded_cutscene.cutscene_ended.connect(_on_end_cutscene_finished, CONNECT_ONE_SHOT) 
-	#print("JetpackGame.gd | CUTSCENE LOADED | END SIGNAL CONNECTED")
+	Utilities.connect_to(
+			loaded_cutscene.cutscene_ended, _on_end_cutscene_finished, CONNECT_ONE_SHOT
+	)
 
 
 func _on_end_cutscene_finished():
-	if not ScreenManager.transition_ended.is_connected(level_completed):
-		ScreenManager.transition_ended.connect(level_completed, CONNECT_ONE_SHOT)
-	#print("JetpackGame.gd | CUTSCENE ENDED | TRANSITION SIGNAL CONNECTED")
+	Utilities.connect_to(
+			ScreenManager.transition_ended, level_completed, CONNECT_ONE_SHOT
+	)
+	
 	player.gravity_force = 0
 	player.jetpack_force = 0
 

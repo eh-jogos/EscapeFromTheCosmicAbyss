@@ -53,6 +53,8 @@ offset_left = 1282.0
 offset_top = 297.0
 offset_right = 1835.0
 offset_bottom = 297.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("3_4iq83")
 
 [node name="Pause" type="Label" parent="ButtonsBlock"]

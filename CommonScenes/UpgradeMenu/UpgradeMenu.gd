@@ -117,7 +117,7 @@ func _ready():
 	initial_btn = get_node("SectionLabels/Cooldown")
 	initial_btn.grab_focus()
 	
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	animator.assigned_animation = "base"
 	animator.seek(0,true)
 	

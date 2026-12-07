@@ -7,7 +7,7 @@ var deadplayer_outline
 var tentacle_position: PathFollow2D
 
 func _ready():
-	darkwave = self.get_parent()
+	darkwave = get_parent()
 	animator = darkwave.get_node("AnimationPlayer")
 	deadplayer = darkwave.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic/TentacleBottom/DeadPlayer")
 	deadplayer_outline = darkwave.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic/TentacleBottom/DeadPlayer/DeadPlayerOutline")

@@ -48,7 +48,7 @@ func _set_shield_energy(value: int) -> void:
 	energy = value
 	
 	if not is_inside_tree():
-		await self.ready
+		await ready
 	
 	_shader.set_shader_parameter("color_in", get("color_in_energy_%s"%[energy]))
 	_shader.set_shader_parameter("color_out", get("color_out_energy_%s"%[energy]))

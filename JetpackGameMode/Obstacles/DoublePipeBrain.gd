@@ -20,13 +20,12 @@ func _ready():
 	
 	_on_PipeTentacles_Reset()
 	
-	if not tentacle_trigger.is_connected("body_entered", Callable(self, "_on_TentacleTrigger")):
-		tentacle_trigger.connect("body_entered", Callable(self, "_on_TentacleTrigger"))
+	Utilities.connect_to(tentacle_trigger.body_entered, _on_TentacleTrigger)
 	
 	randomize()
 
 func initialize_node_variables():
-	tentacle_pipe = self.get_parent()
+	tentacle_pipe = get_parent()
 	collision_top = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleTopStatic")
 	collision_bottom = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic")
 	tentacle_position = tentacle_pipe.get_node("TentaclePath/TentaclePosition")
@@ -35,7 +34,7 @@ func initialize_node_variables():
 	animation1 = tentacle_pipe.get_node("AnimationPlayer1")
 	
 	tentacle_trigger = \
-			self.get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
+			get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
 #	print(tentacle_trigger.get_name())
 
 

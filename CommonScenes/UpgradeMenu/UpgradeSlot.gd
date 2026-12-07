@@ -5,7 +5,7 @@ var animator
 
 func _ready():
 	#instantiating internal nodes
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	animator.play("base")
 
 func apply_upgrade():

@@ -55,10 +55,13 @@ func _ready():
 	
 	# Both call backs do the same thing here, but kept them separate to facilitade customization
 	# or expansion of each event separately
-	JoypadSupport.connect("joypad_connected", Callable(self, "_on_JoypadSupport_joypad_connected"))
-	JoypadSupport.connect("joypad_disconnected", Callable(self, "_on_JoypadSupport_joypad_disconnected"))
-	JoypadSupport.connect("joypad_manually_changed", Callable(self, "_on_JoypadSupport_joypad_manually_changed"))
-	JoypadSupport.connect("input_remapped", Callable(self, "_on_JoypadSupport_input_remapped"))
+	Utilities.connect_to(JoypadSupport.joypad_connected, _on_JoypadSupport_joypad_connected)
+	Utilities.connect_to(JoypadSupport.joypad_disconnected, _on_JoypadSupport_joypad_disconnected)
+	
+	Utilities.connect_to(
+			JoypadSupport.joypad_manually_changed, _on_JoypadSupport_joypad_manually_changed
+	)
+	Utilities.connect_to(JoypadSupport.input_remapped, _on_JoypadSupport_input_remapped)
 
 ### ---------------------------------------
 

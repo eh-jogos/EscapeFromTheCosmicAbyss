@@ -18,14 +18,15 @@ extends CanvasLayer
 
 func _ready():
 	var last_unlocked_level = Global.savedata["story"]["last unlock"]
-	ScreenManager.connect("mid_transition_reached", Callable(self, "_on_ScreenManager_mid_transition_reached"))
+	Utilities.connect_to(
+			ScreenManager.mid_transition_reached, _on_ScreenManager_mid_transition_reached
+	)
 	
 	var buttons = [_btn_credits, _btn_intro, _btn_level5, _btn_ending]
-	for button in buttons:
+	for button: BasicGameButton in buttons:
 		button.set_disabled(true)
 		button.focus_mode = Control.FOCUS_NONE
-		if not button.is_connected("pressed", Callable(self, "_on_button_pressed")):
-			button.connect("pressed", Callable(self, "_on_button_pressed").bind(button))
+		Utilities.connect_to(button.pressed, _on_button_pressed.bind(button))
 	
 	if credits_scene_path == "":
 		_btn_intro.focus_neighbor_top = _btn_intro.get_path_to(_btn_back)

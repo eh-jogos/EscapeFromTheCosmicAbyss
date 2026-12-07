@@ -25,9 +25,10 @@ enum Type {
 
 ### Built in Engine Methods ---------------
 func _ready():
-	connect("focus_entered", Callable(self, "_on_focus_entered"))
-	connect("focus_exited", Callable(self, "_on_focus_exited"))
-	connect("mouse_entered", Callable(self, "_on_mouse_entered"))
+	Utilities.connect_to(focus_entered, _on_focus_entered)
+	Utilities.connect_to(focus_exited, _on_focus_exited)
+	Utilities.connect_to(mouse_entered, _on_mouse_entered)
+	
 	_update_appearence()
 	_hightlight_panel.hide()
 
