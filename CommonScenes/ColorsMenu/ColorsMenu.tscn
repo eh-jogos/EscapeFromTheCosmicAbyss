@@ -1,10 +1,10 @@
 [gd_scene load_steps=503 format=3 uid="uid://dk2iwife02pxu"]
 
 [ext_resource type="Script" uid="uid://dhkocrubmleg8" path="res://CommonScenes/ColorsMenu/ColorsMenu.gd" id="1"]
-[ext_resource type="Animation" path="res://CommonScenes/ColorsMenu/animations/base.tres" id="2"]
-[ext_resource type="Animation" path="res://CommonScenes/ColorsMenu/animations/bg_boss.tres" id="3"]
-[ext_resource type="Animation" path="res://CommonScenes/ColorsMenu/animations/laser_eye.tres" id="4"]
-[ext_resource type="Animation" path="res://CommonScenes/ColorsMenu/laser_eye_loop.tres" id="5"]
+[ext_resource type="Animation" uid="uid://bntjek5gkauuh" path="res://CommonScenes/ColorsMenu/animations/base.tres" id="2"]
+[ext_resource type="Animation" uid="uid://xo2uis5olyf7" path="res://CommonScenes/ColorsMenu/animations/bg_boss.tres" id="3"]
+[ext_resource type="Animation" uid="uid://dh8tj27o02wxq" path="res://CommonScenes/ColorsMenu/animations/laser_eye.tres" id="4"]
+[ext_resource type="Animation" uid="uid://b60r4p5vmwhi8" path="res://CommonScenes/ColorsMenu/laser_eye_loop.tres" id="5"]
 [ext_resource type="Animation" uid="uid://i8na3584ih4s" path="res://CommonScenes/ColorsMenu/animations/tentacles.tres" id="6"]
 [ext_resource type="PackedScene" uid="uid://hfonf8i405ih" path="res://JetpackGameMode/Boss/bg3_boss/BackRowBossSkin.tscn" id="7"]
 [ext_resource type="Texture2D" uid="uid://cnf7bygcju4oo" path="res://JetpackGameMode/BG/JetpackGame_Parallax_3_0.png" id="8"]
@@ -492,6 +492,18 @@ tracks/6/keys = {
 "clips": PackedStringArray("", "entrance"),
 "times": PackedFloat32Array(0, 0.1)
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ColorsMenuLayer/ParallaxBackground/BG0:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="2"]
 resource_name = "final_boss_laser_loop"
@@ -591,6 +603,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(98.6642, 615.985), Vector2(98.6642, 615.985), Vector2(98.6642, 535.985), Vector2(98.6642, 535.985), Vector2(98.6642, 615.985), Vector2(98.6642, 615.985), Vector2(98.6642, 535.985), Vector2(98.6642, 535.985), Vector2(98.6642, 615.985)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ColorsMenuLayer/ParallaxBackground/BG0:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="3"]
 resource_name = "final_boss_loop"
@@ -689,6 +713,18 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(98.6642, 615.985), Vector2(98.6642, 615.985), Vector2(170.664, 527.985), Vector2(170.664, 527.985)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ColorsMenuLayer/ParallaxBackground/BG0:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="4"]
@@ -800,6 +836,18 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ColorsMenuLayer/ParallaxBackground/BG0:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_15gv4"]
@@ -1062,7 +1110,6 @@ tracks/13/keys = {
 resource_name = "entrance"
 length = 2.5
 step = 0.08
-capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1096,7 +1143,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.36),
 "transitions": PackedFloat32Array(1, 1),
-"update": 2,
+"update": 1,
 "values": ["scream", "from_scream"]
 }
 tracks/3/type = "value"
@@ -1547,7 +1594,7 @@ tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 2, 2.32),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(0, 1, 1),
 "update": 0,
 "values": [Vector2(0, 350), Vector2(0, 350), Vector2(0, 0)]
 }
@@ -1697,7 +1744,7 @@ tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 2, 2.32),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(0, 1, 1),
 "update": 0,
 "values": [Vector2(0, -30), Vector2(0, -30), Vector2(0, 0)]
 }
@@ -1825,7 +1872,6 @@ tracks/11/keys = {
 [sub_resource type="Animation" id="17"]
 length = 3.28
 step = 0.08
-capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1859,7 +1905,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.3, 0.8, 1.12, 2.88),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 2,
+"update": 1,
 "values": ["idle", "to_scream", "first_scream", "scream", "from_scream"]
 }
 tracks/3/type = "value"
@@ -1902,7 +1948,6 @@ tracks/5/keys = {
 [sub_resource type="Animation" id="18"]
 length = 2.96
 step = 0.08
-capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1911,7 +1956,7 @@ tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.32, 0.8, 2.56, 2.96),
-"transitions": PackedFloat32Array(0.25, 0.25, 1, 1, 0.25),
+"transitions": PackedFloat32Array(0.25, 0.25, 0, 1, 0.25),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(-90, 100), Vector2(-90, 100), Vector2(0, 0)]
 }
@@ -1936,7 +1981,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.48, 0.8, 2.56),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 2,
+"update": 1,
 "values": ["to_scream", "first_scream", "scream", "from_scream"]
 }
 tracks/3/type = "value"
@@ -6634,6 +6679,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Root:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="67"]
 length = 0.5
@@ -6871,6 +6928,18 @@ tracks/6/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Root:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="70"]
 length = 0.7
@@ -6957,6 +7026,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Root:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bw4jo"]
@@ -9338,6 +9419,7 @@ libraries = {
 }
 next/final_boss_entrance = &"final_boss_loop"
 next/laser_eye = &"laser_eye_loop"
+blend_times = [&"final_boss_entrance", &"final_boss_entrance", 0.05, &"final_boss_entrance", &"final_boss_laser_loop", 0.05, &"laser_eye", &"laser_eye", 0.05, &"laser_eye", &"laser_eye_loop", 0.05]
 
 [node name="ColorsMenuLayer" type="CanvasLayer" parent="."]
 layer = 4
@@ -9405,7 +9487,7 @@ position = Vector2(98.6642, 615.985)
 
 [node name="Boss" type="Node2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss" groups=["boss"]]
 visible = false
-position = Vector2(0, -13.9476)
+position = Vector2(0, -8.03519)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss"]
 libraries = {
@@ -9448,8 +9530,8 @@ next/to_scream = &"first_scream"
 self_modulate = Color(0.0235294, 0.0823529, 0.0627451, 1)
 position = Vector2(0, -900)
 sprite_frames = SubResource("32")
-animation = &"idle_angry"
-frame = 2
+animation = &"idle"
+frame = 7
 centered = false
 script = ExtResource("223")
 
@@ -9457,15 +9539,15 @@ script = ExtResource("223")
 self_modulate = Color(0.0235294, 0.0823529, 0.0627451, 1)
 position = Vector2(0, -901)
 sprite_frames = SubResource("33")
-animation = &"idle_angry"
-frame = 2
+animation = &"idle"
+frame = 7
 centered = false
 script = ExtResource("223")
 
 [node name="EyeOutline" type="Sprite2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss/FinalBossSkin/FaceOutline"]
 self_modulate = Color(0.0235294, 0.0823529, 0.0627451, 1)
 show_behind_parent = true
-position = Vector2(489.892, 752.714)
+position = Vector2(471.115, 741.625)
 texture = ExtResource("398")
 centered = false
 offset = Vector2(-40, -162)
@@ -9641,7 +9723,7 @@ script = ExtResource("223")
 [node name="Tongue" type="AnimatedSprite2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss/FinalBossSkin/FaceOutline"]
 self_modulate = Color(0.780392, 0.223529, 0.211765, 1)
 show_behind_parent = true
-position = Vector2(476, 982)
+position = Vector2(473, 1014)
 sprite_frames = SubResource("54")
 centered = false
 script = ExtResource("240")
@@ -9649,7 +9731,7 @@ script = ExtResource("240")
 [node name="Teeth" type="AnimatedSprite2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss/FinalBossSkin/FaceOutline"]
 self_modulate = Color(0, 1, 0.764706, 1)
 show_behind_parent = true
-position = Vector2(462.182, 1085.19)
+position = Vector2(450.182, 1088.19)
 sprite_frames = SubResource("55")
 centered = false
 script = ExtResource("351")
@@ -9666,17 +9748,17 @@ script = ExtResource("257")
 self_modulate = Color(0.137255, 0.4, 0.364706, 1)
 position = Vector2(8, 9)
 sprite_frames = SubResource("57")
-animation = &"idle_angry"
-frame = 2
+animation = &"idle"
+frame = 7
 centered = false
 script = ExtResource("313")
 
 [node name="MouthLines" type="AnimatedSprite2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss/FinalBossSkin/FaceOutline"]
 self_modulate = Color(0.0235294, 0.0823529, 0.0627451, 1)
-position = Vector2(498.153, 1102.54)
+position = Vector2(580.834, 1144.76)
 sprite_frames = SubResource("58")
-animation = &"idle_angry"
-frame = 2
+animation = &"idle"
+frame = 7
 centered = false
 script = ExtResource("223")
 
@@ -9689,10 +9771,10 @@ script = ExtResource("351")
 
 [node name="EyeLines" type="AnimatedSprite2D" parent="ColorsMenuLayer/ParallaxBackground/FinalBoss/Boss/FinalBossSkin/FaceOutline"]
 self_modulate = Color(0.0235294, 0.0823529, 0.0627451, 1)
-position = Vector2(505, 602)
+position = Vector2(503.717, 604.095)
 sprite_frames = SubResource("60")
-animation = &"idle_angry"
-frame = 2
+animation = &"idle"
+frame = 7
 centered = false
 script = ExtResource("223")
 
@@ -9724,7 +9806,6 @@ next/shooting = &"hide"
 blend_times = [&"charging", &"shooting", 0.005, &"enter", &"charging", 0.005, &"shooting", &"hide", 0.005]
 
 [node name="Root" type="Node2D" parent="ColorsMenuLayer/Obstaculos/LaserEye"]
-position = Vector2(0, -150)
 
 [node name="OuterLaser" type="ColorRect" parent="ColorsMenuLayer/Obstaculos/LaserEye/Root"]
 visible = false
@@ -9780,18 +9861,18 @@ theme_override_styles/panel = SubResource("72")
 
 [node name="LaseEyeSkin" parent="ColorsMenuLayer/Obstaculos/LaserEye/Root" instance=ExtResource("28")]
 position = Vector2(0, 14)
+warning_color_1 = 1.0
+warning_color_2 = 0.735119
 
 [node name="ChargingParticles" type="GPUParticles2D" parent="ColorsMenuLayer/Obstaculos/LaserEye/Root/LaseEyeSkin"]
-self_modulate = Color(1.78638, 1.78638, 1.78638, 1)
+self_modulate = Color(1.44702, 1.44702, 1.44702, 1)
 position = Vector2(0, 72)
-emitting = false
 amount = 16
 texture = ExtResource("29")
-speed_scale = 5.0
+speed_scale = 4.47024
 process_material = SubResource("77")
 
 [node name="Tentacles" type="Node2D" parent="ColorsMenuLayer/Obstaculos" groups=["pipes"]]
-visible = false
 position = Vector2(330, 540)
 
 [node name="TentaclePath" type="Path2D" parent="ColorsMenuLayer/Obstaculos/Tentacles"]
@@ -9799,7 +9880,7 @@ curve = SubResource("78")
 
 [node name="TentaclePosition" type="PathFollow2D" parent="ColorsMenuLayer/Obstaculos/Tentacles/TentaclePath"]
 position = Vector2(25, -200)
-rotation = 1.5708
+rotates = false
 cubic_interp = false
 loop = false
 
@@ -9808,7 +9889,7 @@ collision_layer = 4
 collision_mask = 3
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ColorsMenuLayer/Obstaculos/Tentacles/TentaclePath/TentaclePosition/TentacleTopStatic"]
-position = Vector2(0, -950)
+position = Vector2(0, -75)
 scale = Vector2(1, -1)
 polygon = PackedVector2Array(103, 796.066, 97, 530.066, 162, 376.066, 178, 242.066, 172, 147.066, 226, 147.066, 226, 244.066, 250, 379.066, 312, 537.066, 306, 799.066)
 
@@ -9816,7 +9897,7 @@ polygon = PackedVector2Array(103, 796.066, 97, 530.066, 162, 376.066, 178, 242.0
 self_modulate = Color(0.0196078, 0.0784314, 0.0705882, 1)
 position = Vector2(0, -875)
 sprite_frames = SubResource("79")
-animation = &"kill_player"
+animation = &"idle"
 centered = false
 flip_v = true
 script = ExtResource("73")
@@ -9825,7 +9906,7 @@ script = ExtResource("73")
 self_modulate = Color(0.12549, 0.392157, 0.356863, 1)
 position = Vector2(0, -875)
 sprite_frames = SubResource("80")
-animation = &"kill_player"
+animation = &"idle"
 centered = false
 flip_v = true
 script = ExtResource("117")
@@ -9846,14 +9927,14 @@ collision_layer = 4
 collision_mask = 3
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ColorsMenuLayer/Obstaculos/Tentacles/TentaclePath/TentaclePosition/TentacleBottomStatic"]
-position = Vector2(0, 950)
+position = Vector2(0, 75)
 polygon = PackedVector2Array(103, 796.066, 97, 530.066, 162, 376.066, 178, 242.066, 172, 147.066, 226, 147.066, 226, 244.066, 250, 379.066, 312, 537.066, 306, 799.066)
 
 [node name="OutlineBottom" type="AnimatedSprite2D" parent="ColorsMenuLayer/Obstaculos/Tentacles/TentaclePath/TentaclePosition/TentacleBottomStatic"]
 self_modulate = Color(0.0196078, 0.0784314, 0.0705882, 1)
 position = Vector2(0, 75)
 sprite_frames = SubResource("79")
-animation = &"kill_player"
+animation = &"idle"
 centered = false
 script = ExtResource("73")
 
@@ -9861,7 +9942,7 @@ script = ExtResource("73")
 self_modulate = Color(0.12549, 0.392157, 0.356863, 1)
 position = Vector2(0, 75)
 sprite_frames = SubResource("80")
-animation = &"kill_player"
+animation = &"idle"
 centered = false
 script = ExtResource("117")
 
