@@ -10490,7 +10490,7 @@ texture_hover = ExtResource("234")
 script = ExtResource("235")
 
 [node name="ArrowLeft" type="TextureButton" parent="ColorsMenuLayer"]
-anchors_preset = -1
+anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
