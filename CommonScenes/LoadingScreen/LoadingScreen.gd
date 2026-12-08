@@ -33,7 +33,7 @@ var _current_type := LoadingType.NONE
 func _ready() -> void:
 	set_process(false)
 	
-	if get_tree().current_scene == self:
+	if Utilities.is_standalone_run_for(self):
 		_animation.play("fade_in")
 
 

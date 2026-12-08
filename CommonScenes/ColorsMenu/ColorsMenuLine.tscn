@@ -15,6 +15,7 @@ mouse_filter = 0
 theme = ExtResource("1_6n4xi")
 theme_override_constants/separation = 30
 script = ExtResource("1")
+description = "Change"
 
 [node name="ColorPickerButton" type="ColorPickerButton" parent="."]
 light_mask = 1024
@@ -48,6 +49,7 @@ focus_neighbor_right = NodePath(".")
 mouse_filter = 0
 theme_type_variation = &"PureTextMinorButton"
 theme_override_colors/font_color = Color(0, 0.960784, 1, 1)
+text = "Change"
 vertical_alignment = 1
 
 [node name="ButtonArea" type="Button" parent="ColorPickerButton"]
@@ -58,6 +60,5 @@ anchor_bottom = 1.0
 offset_right = 466.0
 mouse_filter = 1
 
-[connection signal="gui_input" from="ColorPickerButton" to="ColorPickerButton" method="_on_ColorPickerButton_gui_input"]
 [connection signal="timeout" from="ColorPickerButton/Cooldown" to="ColorPickerButton" method="_on_Cooldown_timeout"]
 [connection signal="mouse_entered" from="ColorPickerButton/ButtonArea" to="ColorPickerButton" method="_on_ButtonArea_mouse_enter"]

@@ -79,7 +79,7 @@ func _ready():
 	Utilities.connect_to(_upgrade_btn.focus_entered, _on_focus_enter)
 	Utilities.connect_to(_level_select_btn.focus_entered, _on_focus_enter)
 	
-	if get_tree().current_scene == self:
+	if Utilities.is_standalone_run_for(self):
 		game_mode = "story"
 		_animator.play("open")
 		_quit_btn.grab_focus()
@@ -191,7 +191,7 @@ func open(level_number: int, level_name: String):
 
 ## Called at the end of "open" animation
 func play_unlock_animations():
-	if get_tree().current_scene == self:
+	if Utilities.is_standalone_run_for(self):
 		return
 	
 	if game.is_last_stage() and not Global.is_story_completed():
