@@ -10,35 +10,27 @@ class_name BaseArrowsButton
 # public variables
 # private variables
 # onready variables
-onready var arrows_highlight = get_node("ArrowsIndicator")
+@onready var arrows_highlight = get_node("ArrowsIndicator")
+
 ### ---------------------------------------
 
 
 ### Built in Engine Methods ---------------
+
 func _ready() -> void:
-	if not self.is_connected("mouse_entered",self,"_on_mouse_enter"):
-		self.connect("mouse_entered",self,"_on_mouse_enter")
-	
-	if not self.is_connected("focus_entered",self,"_on_focus_enter"):
-		self.connect("focus_entered",self,"_on_focus_enter")
-	
-	if not self.is_connected("focus_exited",self,"_on_focus_exit"):
-		self.connect("focus_exited",self,"_on_focus_exit")
-	
-	if not self.is_connected("gui_input", self, "_on_gui_input"):
-		self.connect("gui_input", self, "_on_gui_input")
-	
-	if not arrows_highlight.is_connected("right_pressed", self, "_on_arrows_highlight_right_pressed"):
-		arrows_highlight.connect("right_pressed", self, "_on_arrows_highlight_right_pressed")
-	
-	if not arrows_highlight.is_connected("left_pressed", self, "_on_arrows_highlight_left_pressed"):
-		arrows_highlight.connect("left_pressed", self, "_on_arrows_highlight_left_pressed")
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
+	Utilities.connect_to(gui_input, _on_gui_input)
+	Utilities.connect_to(arrows_highlight.right_pressed, _on_arrows_highlight_right_pressed)
+	Utilities.connect_to(arrows_highlight.left_pressed, _on_arrows_highlight_left_pressed)
 
 
 ### ---------------------------------------
 
 
 ### Public Methods ------------------------
+
 func change_option() -> void:
 	push_error("This method must be overridden in a script that extends this one")
 	assert(false)
@@ -47,12 +39,13 @@ func change_option() -> void:
 
 
 ### Private Methods -----------------------
+
 func _play_change_sfx() -> void:
 	SoundManager.play_sfx("Change", true)
 
 
 func _on_mouse_enter() -> void:
-	self.grab_focus()
+	grab_focus()
 
 
 func _on_focus_enter() -> void:
@@ -81,5 +74,3 @@ func _on_arrows_highlight_left_pressed() -> void:
 	change_option()
 
 ### ---------------------------------------
-
-

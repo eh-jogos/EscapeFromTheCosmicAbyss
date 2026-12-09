@@ -90,7 +90,7 @@ func _on_Close_pressed():
 	_on_SaveApply_pressed()
 	
 	animator.play("close")
-	yield(animator, "animation_finished")
+	await animator.animation_finished
 	
 	
 	if is_story_mode():
@@ -117,7 +117,7 @@ func _ready():
 	initial_btn = get_node("SectionLabels/Cooldown")
 	initial_btn.grab_focus()
 	
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	animator.assigned_animation = "base"
 	animator.seek(0,true)
 	

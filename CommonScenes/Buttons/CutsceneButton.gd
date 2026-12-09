@@ -1,8 +1,8 @@
 extends Button
 
 func _ready():
-	connect("focus_entered", self, "_on_focus_enter")
-	connect("focus_exited", self, "_on_focus_exit")
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 
 
 func _on_focus_enter():

@@ -37,25 +37,25 @@ enum Modes {
 # constants
 # export variables
 # public variables
-onready var prompts_keyboard: ResourcePreloader = get_node("Keyboard")
-onready var prompts_mouse: ResourcePreloader = get_node("Mouse")
-onready var prompts_joypad: ResourcePreloader = get_node("JoypadIdentifier/Xbox")
+@onready var prompts_keyboard: ResourcePreloader = get_node("Keyboard")
+@onready var prompts_mouse: ResourcePreloader = get_node("Mouse")
+var gallery_joypad: PromptGalleryJoypad = null
 
-# private variables
+# privat variables
 var _listen_mode = Modes.NONE
 
 var _accept_event: = JS_InputMapAction.new("ui_accept", 
-		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_XBOX_A)
+		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_A)
 var _cancel_event: = JS_InputMapAction.new("ui_cancel", 
-		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_XBOX_B)
+		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_B)
 var _swapped_accept_event = JS_InputMapAction.new("ui_accept", 
-		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_DS_A)
+		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_B)
 var _swapped_cancel_event = JS_InputMapAction.new("ui_cancel", 
-		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_DS_B)
+		JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_A)
 
-onready var _configs: JS_Config = get_node("Configs") as JS_Config
-onready var _joypad_identifier: JS_JoypadIdentifier = get_node("JoypadIdentifier")
-onready var _animator: AnimationPlayer = get_node("AnimationPlayer")
+@onready var _configs: JS_Config = get_node("Configs") as JS_Config
+@onready var _joypad_identifier: JS_JoypadIdentifier = get_node("JoypadIdentifier")
+@onready var _animator: AnimationPlayer = get_node("AnimationPlayer")
 
 ### ---------------------------------------
 
@@ -63,11 +63,14 @@ onready var _animator: AnimationPlayer = get_node("AnimationPlayer")
 ### Built in Engine Methods ---------------
 
 func _ready() -> void:
+	gallery_joypad = _joypad_identifier.get_fallback_joypad_gallery()
+	
 	if not get_autodetect():
 		update_joypad_prompts_manually()
 	
 	set_process_input(false)
-	Input.connect("joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	Utilities.connect_to(Input.joy_connection_changed, _on_Input_joy_connection_changed)
+	
 	var input_devices = Input.get_connected_joypads()
 	if input_devices.size() > 0:
 		_set_joypad(input_devices[0], true)
@@ -92,7 +95,7 @@ func _input(event) -> void:
 			event_type = JS_InputMapAction.Types.JOYPAD_AXIS
 	elif _listen_mode == Modes.KEYBOARD_AND_MOUSE:
 		if event is InputEventKey:
-			input_code = event.scancode
+			input_code = event.keycode
 			event_type = JS_InputMapAction.Types.KEY
 		elif event is InputEventMouseButton:
 			input_code = event.button_index
@@ -101,7 +104,7 @@ func _input(event) -> void:
 	get_viewport().set_input_as_handled()
 	
 	if input_code != -1:
-		emit_signal("input_entered", 
+		input_entered.emit(
 			{
 				event_type = event_type, 
 				input_code = input_code, 
@@ -114,11 +117,11 @@ func _input(event) -> void:
 
 
 ### Public Methods ------------------------
-func listen_input_for(action_name: String, mode: int):
+func listen_input_for(action_name: String, mode: Modes):
 	_listen_mode = mode
 	
 	set_process_input(true)
-	var new_input_dictionary: Dictionary = yield(_listen_input(), "completed")
+	var new_input_dictionary: Dictionary = await _listen_input()
 	set_process_input(false)
 	
 	var new_input_map_action: = JS_InputMapAction.new(action_name, 
@@ -134,7 +137,7 @@ func change_action_event_type(input_map_action: JS_InputMapAction):
 	var event = input_map_action.event
 	_erase_all_event_type_from(action_name, event)
 	InputMap.action_add_event(action_name, event)
-	emit_signal("input_remapped", action_name)
+	input_remapped.emit(action_name)
 	_configs.rebuild_actions()
 	_configs.save()
 
@@ -192,8 +195,8 @@ func was_ui_accept_manually_swapped() -> bool:
 
 func update_joypad_prompts_manually() -> void:
 	_handle_swap_ui_accept_cancel()
-	prompts_joypad = _joypad_identifier.get_joypad_prompts()
-	emit_signal("joypad_manually_changed")
+	gallery_joypad = _joypad_identifier.get_joypad_promp_gallery()
+	joypad_manually_changed.emit()
 
 
 func swap_ui_accept_and_cancel(was_manually_swapped: = false):
@@ -205,34 +208,53 @@ func swap_ui_accept_and_cancel(was_manually_swapped: = false):
 		change_action_event_type(_swapped_cancel_event)
 	
 	if was_manually_swapped != was_ui_accept_manually_swapped():
-		emit_signal("joypad_manually_changed")
+		joypad_manually_changed.emit()
 		set_was_ui_accept_manually_swapped(was_manually_swapped)
 
 
 func are_ui_accept_and_cancel_swapped() -> bool:
 	var are_swapped: = false
-	var event_list = InputMap.get_action_list("ui_accept")
+	var event_list = InputMap.action_get_events("ui_accept")
 	
 	for event in event_list:
-		if event is InputEventJoypadButton and event.button_index == JOY_DS_A:
+		if event is InputEventJoypadButton and event.button_index == JOY_BUTTON_B:
 			are_swapped = true
 			break
 	
 	return are_swapped
 
 
-func get_joypad_button_prompt_for(button_index: String) -> Texture:
-	var prompt_texture: Texture = _get_prompt_for(prompts_joypad, button_index)
+func get_fallback_string_for(event: InputEvent) -> String:
+	var fallback_string: = ""
+	
+	if event is InputEventKey:
+		fallback_string = OS.get_keycode_string(event.key_label)
+	elif event is InputEventMouseButton:
+		fallback_string = "Mouse Button %s"%[event.button_index]
+	elif event is InputEventJoypadButton:
+		fallback_string = "Button %s"%[event.button_index]
+	elif event is InputEventJoypadMotion:
+		fallback_string = "Axis %s"%[event.axis]
+	else:
+		var msg: String = "unsupported input event: %s"%[event]
+		push_error(msg)
+	
+	return fallback_string
+
+
+
+func get_joypad_button_prompt_for(event: InputEvent) -> Texture2D:
+	var prompt_texture: Texture2D = _get_prompt_texture_for(gallery_joypad, event)
 	return prompt_texture
 
 
-func get_keyboard_prompt_for(scancode: String) -> Texture:
-	var prompt_texture: Texture = _get_prompt_for(prompts_keyboard, scancode)
+func get_keyboard_prompt_for(keycode: String) -> Texture2D:
+	var prompt_texture: Texture2D = _get_prompt_for(prompts_keyboard, keycode)
 	return prompt_texture
 
 
-func get_mouse_prompt_for(button_index: String) -> Texture:
-	var prompt_texture: Texture = _get_prompt_for(prompts_mouse, button_index)
+func get_mouse_prompt_for(button_index: String) -> Texture2D:
+	var prompt_texture: Texture2D = _get_prompt_for(prompts_mouse, button_index)
 	return prompt_texture
 
 ### ---------------------------------------
@@ -242,25 +264,32 @@ func get_mouse_prompt_for(button_index: String) -> Texture:
 ### ---------------------------------------
 func _listen_input() -> Dictionary:
 	_animator.play("press_button")
-	yield(_animator, "animation_finished")
-	var input_dictionary: Dictionary = yield(self, "input_entered")
+	await _animator.animation_finished
+	var input_dictionary: Dictionary = await input_entered
 	_animator.play("base")
 	return input_dictionary
 
 
-func _set_joypad(device: int, is_connected: bool) -> void:
-	if is_connected:
+func _set_joypad(device: int, p_is_connected: bool) -> void:
+	if p_is_connected:
 		_joypad_identifier.set_joypad_type_for(device)
 		_handle_swap_ui_accept_cancel()
-		prompts_joypad = _joypad_identifier.get_joypad_prompts()
-		emit_signal("joypad_connected")
+		gallery_joypad = _joypad_identifier.get_joypad_prompt_gallery()
+		joypad_connected.emit()
 	else:
 		_joypad_identifier.reset_joypad_type()
-		emit_signal("joypad_disconnected")
+		joypad_disconnected.emit()
 
 
-func _get_prompt_for(loader: ResourcePreloader, index: String) -> Texture:
-	var texture: Texture = StreamTexture.new()
+func _get_prompt_texture_for(gallery: PromptGallery, event: InputEvent) -> Texture2D:
+	var texture: Texture2D = gallery.get_texture_for(event)
+	if texture == null:
+		push_error("Can't find texture for event %s in %s"%[event,gallery.resource_path])
+	return texture
+
+
+func _get_prompt_for(loader: ResourcePreloader, index: String) -> Texture2D:
+	var texture: Texture2D = CompressedTexture2D.new()
 	if loader.has_resource(index):
 		texture = loader.get_resource(index)
 		return texture
@@ -308,7 +337,7 @@ func _handle_swap_ui_accept_cancel():
 
 
 func _erase_all_event_type_from(action_name: String, new_event: InputEvent) -> void:
-	var event_list = InputMap.get_action_list(action_name)
+	var event_list = InputMap.action_get_events(action_name)
 	for event in event_list:
 		if (event is InputEventKey or event is InputEventMouseButton) \
 				and (new_event is InputEventKey or new_event is InputEventMouseButton):
@@ -318,6 +347,6 @@ func _erase_all_event_type_from(action_name: String, new_event: InputEvent) -> v
 			InputMap.action_erase_event(action_name, event)
 
 
-func _on_Input_joy_connection_changed(device: int, is_connected: bool) -> void:
-	print("Input device: %s, is_connected: %s"%[device, is_connected])
-	_set_joypad(device, is_connected)
+func _on_Input_joy_connection_changed(device: int, p_is_connected: bool) -> void:
+	print("Input device: %s, is_connected: %s"%[device, p_is_connected])
+	_set_joypad(device, p_is_connected)

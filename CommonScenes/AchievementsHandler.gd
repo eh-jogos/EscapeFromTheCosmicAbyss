@@ -48,17 +48,16 @@ var current_barriers: = 0
 # 'Nothing to see here" achievement
 var current_lasers: = 0 
 # only used by SteamStatsSupport to make the implementation there easier
-var levels_with_highscores: = 0 setget , _get_levels_with_highscores
+var levels_with_highscores: = 0: get = _get_levels_with_highscores
 
 var arcade_highscore: = 0
 
 # private variables
-export var _version: = 1.0
-export var _dir_path: = "user://"
-export var _file_name: = ""
+@export var _version: = 1.0
+@export var _dir_path: = "user://"
+@export var _file_name: = ""
 
-var _directory = Directory.new()
-var _file = File.new()
+var _file: FileAccess = null
 var _full_path: = ""
 var _serialized_data = {}
 var _base_serialized_data = {}
@@ -68,7 +67,7 @@ var _base_serialized_data = {}
 
 ### Built in Engine Methods ---------------
 func _ready():
-	_full_path = _dir_path.plus_file(_file_name)
+	_full_path = _dir_path.path_join(_file_name)
 	_base_serialized_data = _build_serialized_data()
 	_check_savefile()
 
@@ -77,14 +76,15 @@ func _ready():
 
 ### Public Methods ------------------------
 func reset_savefile():
-	if not _serialized_data.empty():
+	if not _serialized_data.is_empty():
 		_translate_serialized_data(_base_serialized_data)
 	save()
 
 
 func save() -> void:
 	_serialized_data = _build_serialized_data()
-	var error = _file.open(_full_path,File.WRITE)
+	_file = FileAccess.open(_full_path, FileAccess.WRITE)
+	var error = _file.get_open_error()
 	if error != OK:
 		_push_reading_file_error(error)
 		return
@@ -94,7 +94,8 @@ func save() -> void:
 
 
 func read() -> void:
-	var error = _file.open(_full_path,File.READ)
+	_file = FileAccess.open(_full_path, FileAccess.READ)
+	var error = _file.get_open_error()
 	if error != OK:
 		_push_reading_file_error(error)
 		return
@@ -110,7 +111,7 @@ func read() -> void:
 	
 	_translate_serialized_data(_serialized_data)
 	if OS.is_debug_build():
-		printraw(var2str(_serialized_data))
+		printraw(var_to_str(_serialized_data))
 		printraw("\n")
 
 
@@ -150,6 +151,10 @@ func has_enough_laser_dodges() -> bool:
 	return current_lasers >= TARGET_LASER_DODGES
 
 
+func has_enough_arcade_laps() -> bool:
+	return arcade_highscore >= TARGET_ARCADE_SCORE
+
+
 func increment_screams_heard() -> void:
 	if not has_heard_the_scream:
 		has_heard_the_scream = true
@@ -162,10 +167,10 @@ func increment_screams_heard() -> void:
 
 ### Private Methods -----------------------
 func _check_savefile():
-	if not _directory.dir_exists(_dir_path):
-		_directory.make_dir_recursive(_dir_path)
+	if not DirAccess.dir_exists_absolute(_dir_path):
+		DirAccess.make_dir_recursive_absolute(_dir_path)
 	
-	if not _file.file_exists(_full_path):
+	if not FileAccess.file_exists(_full_path):
 		reset_savefile()
 	
 	read()
@@ -204,7 +209,7 @@ func _build_serialized_data() -> Dictionary:
 	settings["current_lasers"] = current_lasers
 	settings["arcade_highscore"] = arcade_highscore
 	
-	settings["has_highscore_on"] = var2str(has_highscore_on)
+	settings["has_highscore_on"] = var_to_str(has_highscore_on)
 	
 	return settings
 
@@ -223,7 +228,7 @@ func _translate_serialized_data(data: Dictionary) -> void:
 	current_lasers = data["current_lasers"]
 	arcade_highscore = data["arcade_highscore"]
 	
-	has_highscore_on = str2var(data["has_highscore_on"])
+	has_highscore_on = str_to_var(data["has_highscore_on"])
 
 
 # Bellow Here things would go into the extended script if you change this to extend a Futur BaseSaveFile

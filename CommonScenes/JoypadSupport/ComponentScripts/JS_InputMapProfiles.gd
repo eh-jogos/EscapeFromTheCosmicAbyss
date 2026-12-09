@@ -12,9 +12,9 @@ var default_keyboard: Array = [
 ]
 
 var default_joypad = [
-	JS_InputMapAction.new("boost", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_DPAD_UP),
-	JS_InputMapAction.new("dash", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_DPAD_RIGHT),
-	JS_InputMapAction.new("shoot", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_SONY_X),
+	JS_InputMapAction.new("boost", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_DPAD_UP),
+	JS_InputMapAction.new("dash", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_DPAD_RIGHT),
+	JS_InputMapAction.new("shoot", JS_InputMapAction.Types.JOYPAD_BUTTON, JOY_BUTTON_A),
 ]
 
 
@@ -27,7 +27,7 @@ func has_profile(profile_name : String) -> bool:
 		push_error("Undefined input profile of name: %s"%[profile_name])
 		assert(false)
 	
-	if self.get(profile_name).size() == 0:
+	if get(profile_name).size() == 0:
 		push_warning("Profile %s is empty! Is that intentional?"%[profile_name])
 	
 	return profile_found

@@ -7,14 +7,9 @@ var arrows_highlight
 func _ready():
 	set_process_input(false)
 	
-	if not self.is_connected("mouse_entered",self,"_on_mouse_enter"):
-		self.connect("mouse_entered",self,"_on_mouse_enter")
-	
-	if not self.is_connected("focus_entered",self,"_on_focus_enter"):
-		self.connect("focus_entered",self,"_on_focus_enter")
-	
-	if not self.is_connected("focus_exited",self,"_on_focus_exit"):
-		self.connect("focus_exited",self,"_on_focus_exit")
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 	
 	arrows_highlight = get_node("ArrowsIndicator")
 	
@@ -47,10 +42,10 @@ func change_bgm_volume(direction):
 	Global.update_option_bgmvolume(track_volume)
 
 func _set_text_value(value):
-	self.set_text("Music Volume: %s"%[value])
+	set_text("Music Volume: %s"%[value])
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")
@@ -70,4 +65,3 @@ func _on_ArrowsIndicator_left_pressed():
 
 func _on_ArrowsIndicator_right_pressed():
 	change_bgm_volume(true)
-

@@ -18,16 +18,14 @@ var should_autodetect_joypad_skin: = true
 var was_ui_accept_manually_swapped: = false
 var actions: = {}
 
-onready var chosen_skin: int = JS_JoypadIdentifier.JoyPads.UNINDENTIFIED
+@onready var chosen_skin: int = JS_JoypadIdentifier.JoyPads.UNINDENTIFIED
 
 # private variables
-export var _version: = 1.0
-export var _dir_path: = "user://"
-export var _file_name: = ""
-export(Array, String) var _actions_to_save = []
+@export var _version: = 1.0
+@export var _dir_path: = "user://"
+@export var _file_name: = ""
+@export var _actions_to_save: Array[String] = []
 
-var _directory = Directory.new()
-var _file = File.new()
 var _full_path: = ""
 var _serialized_data = {}
 var _base_serialized_data = {}
@@ -37,7 +35,7 @@ var _base_serialized_data = {}
 
 ### Built in Engine Methods ---------------
 func _ready():
-	_full_path = _dir_path.plus_file(_file_name)
+	_full_path = _dir_path.path_join(_file_name)
 	_base_serialized_data = _build_serialized_data()
 	check_savefile()
 
@@ -46,39 +44,41 @@ func _ready():
 
 ### Public Methods ------------------------
 func check_savefile():
-	if not _directory.dir_exists(_dir_path):
-		_directory.make_dir_recursive(_dir_path)
+	if not DirAccess.dir_exists_absolute(_dir_path):
+		DirAccess.make_dir_recursive_absolute(_dir_path)
 	
-	if not _file.file_exists(_full_path):
+	if not FileAccess.file_exists(_full_path):
 		reset_savefile()
 	
 	read()
 
 
 func reset_savefile():
-	if not _serialized_data.empty():
+	if not _serialized_data.is_empty():
 		_translate_serialized_data(_base_serialized_data)
 	save()
 
 
 func save() -> void:
 	_serialized_data = _build_serialized_data()
-	var error = _file.open(_full_path,File.WRITE)
+	var file = FileAccess.open(_full_path,FileAccess.WRITE)
+	var error = FileAccess.get_open_error()
 	if error != OK:
 		_push_reading_file_error(error)
 		return
 	
-	_file.store_var(_serialized_data)
-	_file.close()
+	file.store_var(_serialized_data)
+	file.close()
 
 
 func read() -> void:
-	var error = _file.open(_full_path,File.READ)
+	var file = FileAccess.open(_full_path,FileAccess.READ)
+	var error = FileAccess.get_open_error()
 	if error != OK:
 		_push_reading_file_error(error)
 		return
 	
-	var old_settings = _file.get_var()
+	var old_settings = file.get_var()
 	
 	if old_settings.has("version") and old_settings["version"] >= _version:
 		_serialized_data = old_settings
@@ -86,11 +86,11 @@ func read() -> void:
 		push_error("Missing Methods to convert old save data")
 		assert(false)
 	
-	_file.close()
+	file.close()
 	
 	_translate_serialized_data(_serialized_data)
 	if OS.is_debug_build():
-		printraw(var2str(_serialized_data))
+		printraw(var_to_str(_serialized_data))
 		printraw("\n")
 	
 	# this call would go on the extended script from a Future BaseSaveFile
@@ -119,14 +119,14 @@ func _build_serialized_data() -> Dictionary:
 	var settings: = {}
 	settings["version"] = _version
 	
-	if actions.empty():
+	if actions.is_empty():
 		_build_actions_dictionary()
 	
 	settings["actions"] = {}
 	for action in actions:
 		settings["actions"][action] = []
 		for event in actions[action]:
-			settings["actions"][action].append(var2str(event))
+			settings["actions"][action].append(var_to_str(event))
 	
 	settings["was_ui_accept_manually_swapped"] = was_ui_accept_manually_swapped
 	settings["should_autodetect_joypad_skin"] = should_autodetect_joypad_skin
@@ -145,13 +145,13 @@ func _translate_serialized_data(data: Dictionary) -> void:
 	for action in data.actions:
 		actions[action] = []
 		for event_str in data.actions[action]:
-			actions[action].push_back(str2var(event_str))
+			actions[action].push_back(str_to_var(event_str))
 
 # Bellow Here things would go into the extended script if you change this to extend a Futur BaseSaveFile
 func _build_actions_dictionary() -> void:
 	for action in _actions_to_save:
 		actions[action] = []
-		for event in InputMap.get_action_list(action):
+		for event in InputMap.action_get_events(action):
 			actions[action].append(event)
 
 
@@ -162,13 +162,3 @@ func _restore_actions() -> void:
 			InputMap.action_add_event(action, event)
 
 ### ---------------------------------------
-
-
-
-
-
-
-
-
-
-

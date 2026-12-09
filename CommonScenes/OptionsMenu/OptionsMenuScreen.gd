@@ -3,9 +3,9 @@ extends CanvasLayer
 var fullscreen_btn
 var debug_count = 0
 
-onready var animator = $AnimationPlayer
-onready var options_menu = $OptionsContainer
-onready var controls_menu = $ControlsContainer
+@onready var animator = $AnimationPlayer
+@onready var options_menu = $OptionsContainer
+@onready var controls_menu = $ControlsContainer
 
 func _ready():
 	fullscreen_btn = get_node("OptionsContainer/FullscreenOption")
@@ -13,7 +13,9 @@ func _ready():
 	
 	animator.play("open")
 	
-	ScreenManager.connect("mid_transition_reached", self, "_on_ScreenManager_mid_transition_reached")
+	Utilities.connect_to(
+			ScreenManager.mid_transition_reached, _on_ScreenManager_mid_transition_reached
+	)
 	
 	if OS.is_debug_build():
 		_toggle_debug_menu(true)
@@ -59,11 +61,11 @@ func _on_ScreenManager_mid_transition_reached():
 	if ScreenManager.scene_above == self:
 		animator.assigned_animation = "open"
 		animator.seek(animator.current_animation_length, true)
-		legend_confirm_cancel.show()
+		legend_confirm_cancel.show_prompts()
 	else:
 		animator.assigned_animation = "close"
 		animator.seek(animator.current_animation_length, true)
-		legend_confirm_cancel.hide()
+		legend_confirm_cancel.hide_prompts()
 
 
 func _on_options_exit_pressed():
@@ -73,19 +75,19 @@ func _on_options_exit_pressed():
 	
 	animator.play("close")
 	SoundManager.play_sfx("Confirm")
-	yield(animator, "animation_finished")
+	await animator.animation_finished
 	
 	ScreenManager.clear_above()
 
 
 func _on_Restart_pressed():
-	get_tree().change_scene("res://CommonScenes/eh_jogos/SplashScreen.tscn")
+	get_tree().change_scene_to_file("res://CommonScenes/eh_jogos/SplashScreen.tscn")
 	ScreenManager.reset_above_below()
 
 
 func _on_ResetSave_pressed():
 	Global.reset_savefile()
-	Global.emit_signal("update_main_menu")
+	Global.update_main_menu.emit()
 
 
 func _on_UnlockEverything_pressed():
@@ -94,7 +96,7 @@ func _on_UnlockEverything_pressed():
 	Global.set_current_story_level(12)
 	Global.tutorial_completed()
 	Global.story_completed()
-	Global.emit_signal("update_main_menu")
+	Global.update_main_menu.emit()
 
 
 func _on_DebugButton_pressed():

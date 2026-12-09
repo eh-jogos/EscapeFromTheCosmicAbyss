@@ -11,7 +11,7 @@ extends BaseArrowsButton
 var _is_on: = true
 
 # onready variables
-onready var animator = get_node("AutodetectSelector")
+@onready var animator = get_node("AutodetectSelector")
 
 ### ---------------------------------------
 
@@ -19,6 +19,7 @@ onready var animator = get_node("AutodetectSelector")
 ### Built in Engine Methods ---------------
 
 func _ready():
+	super()
 	_is_on = JoypadSupport.get_autodetect()
 	_change_state_to(_is_on)
 
@@ -43,5 +44,3 @@ func _change_state_to(is_on) -> void:
 	else:
 		animator.play("off")
 ### ---------------------------------------
-
-

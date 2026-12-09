@@ -1,8 +1,11 @@
-extends ColorRect  #-- NOTE: Automatically converted by Godot 2 to 3 converter, please review
+extends ColorRect
 
 var next_screen_path = "res://CommonScenes/MainMenu/MainMenuScreen.tscn"
 
-func change_scene():
+func _ready() -> void:
+	print("splashscreen")
+
+func change_scene_to_file():
 	ScreenManager.load_screen_invisible(next_screen_path)
 	pass
 

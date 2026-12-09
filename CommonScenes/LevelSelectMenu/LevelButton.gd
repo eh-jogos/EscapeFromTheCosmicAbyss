@@ -1,12 +1,12 @@
 extends TextureButton
 
-export(int) var level_num = 0
-export(String) var level_name = "title"
-export(NodePath) var number_label
-export(NodePath) var title_label
-export(NodePath) var animator_path
-export(NodePath) var menu_animator_path
-export(NodePath) var highscore_label_path = "../..//Highscore"
+@export var level_num: int = 0
+@export var level_name: String = "title"
+@export var number_label: NodePath
+@export var title_label: NodePath
+@export var animator_path: NodePath
+@export var menu_animator_path: NodePath
+@export var highscore_label_path: NodePath = "../..//Highscore"
 
 var level_number
 var level_title
@@ -17,16 +17,15 @@ var highscore_label
 var game_settings
 
 func _ready():
-	self.connect("mouse_entered",self,"_on_mouse_enter")
-	if not self.is_connected("focus_entered", self, "_on_focus_enter"):
-		self.connect("focus_entered", self, "_on_focus_enter")
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
 	
 	level_number = get_node(number_label)
 	level_title = get_node(title_label)
 	animator = get_node(animator_path)
 	menu_animator = get_node(menu_animator_path)
 	highscore_label = get_node(highscore_label_path)
-	particle_fx = get_node("Particles2D")
+	particle_fx = get_node("GPUParticles2D")
 	game_settings = Global.get_game_mode()
 	
 	if Global.achievements_handler.has_highscore_on.has(str(level_num)):
@@ -37,11 +36,10 @@ func _ready():
 
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
-	if not self.is_connected("focus_exited", self, "_on_focus_exit"):
-		self.connect("focus_exited", self, "_on_focus_exit")
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 
 
 func _on_focus_exit():
@@ -49,12 +47,10 @@ func _on_focus_exit():
 
 
 func _on_LevelButton_pressed():
-	if self.is_connected("focus_exited", self, "_on_focus_exit"):
-		self.disconnect("focus_exited", self, "_on_focus_exit")
-	
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 	SoundManager.play_sfx("Confirm")
 	
-	print("%s | Level Num: %s"%[self.get_name(),level_num])
+	print("%s | Level Num: %s"%[get_name(),level_num])
 	Global.is_retry = false
 	if game_settings["sub-mode"] == "select level":
 		set_level_and_close()
@@ -66,7 +62,7 @@ func set_level_and_close():
 	menu_animator.play("close")
 	if SoundManager.is_faded_out:
 		SoundManager.fade_in_start()
-	yield(menu_animator, "animation_finished")
+	await menu_animator.animation_finished
 	
 	var game = get_tree().get_root().get_node("JetpackGame")
 	game.game_start()
@@ -82,7 +78,7 @@ func set_level_and_reload():
 		SoundManager.fade_in_start()
 	menu_animator.play("close")
 	
-	yield(menu_animator, "animation_finished")
+	await menu_animator.animation_finished
 	ScreenManager.reset_above_below()
 
 func _on_LevelButton_focus_enter():
@@ -100,5 +96,5 @@ func toggle_particle(on_off):
 	particle_fx.set_emitting(on_off)
 
 func transition_animation(anim):
-	self.grab_focus()
+	grab_focus()
 	animator.play(anim)

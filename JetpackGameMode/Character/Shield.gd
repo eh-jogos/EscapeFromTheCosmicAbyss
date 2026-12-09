@@ -1,14 +1,14 @@
-tool
+@tool
 extends Area2D
 
-export var call_method_increase_energy: = {"text": "Increase Energy", "arguments": [3]}
-export var call_method_decrease_energy: = {"text": "Decrease Energy", "arguments": [3]}
+@export var call_method_increase_energy: = {"text": "Increase Energy", "arguments": [3]}
+@export var call_method_decrease_energy: = {"text": "Decrease Energy", "arguments": [3]}
 
 # node variables
 var player
 var shield_animator
 
-onready var shield_bubble = $ShieldBubble
+@onready var shield_bubble = $ShieldBubble
 
 # member variables
 var energy = 0
@@ -17,8 +17,8 @@ var energy = 0
 const MAX_SHIELD = 3
 
 func _ready():
-	player = self.get_parent()
-	shield_animator = self.get_node("ShieldAnimator")
+	player = get_parent()
+	shield_animator = get_node("ShieldAnimator")
 	
 	shield_animator.play("disabled")
 
@@ -33,7 +33,7 @@ func modulate_shield(should_mute = false):
 	if energy == 0:
 		shield_animator.play("disabled")
 	
-	if not Engine.editor_hint:
+	if not Engine.is_editor_hint():
 		player.shield_energy = energy
 
 
@@ -42,13 +42,13 @@ func increase_energy(increment, should_mute = false):
 		energy = min(energy + 1, MAX_SHIELD)
 		
 		if shield_bubble.energy != energy:
-			Global.emit_signal("shield_energy_updated_to", energy)
+			Global.shield_energy_updated_to.emit(energy)
 			print("Shield Energy: %s | Incremet: %s"%[energy,increment])
 			
 			shield_animator.play("open")
 			modulate_shield(should_mute)
 			shield_bubble.energy = energy
-			yield(shield_animator, "animation_finished")
+			await shield_animator.animation_finished
 		else:
 			Global.game._on_scored(5)
 
@@ -57,10 +57,10 @@ func decrease_energy(increment):
 		energy = max(energy - 1, 0)
 		
 		if shield_bubble.energy != energy:
-			Global.emit_signal("shield_energy_updated_to", energy)
+			Global.shield_energy_updated_to.emit(energy)
 			print("Shield Energy: %s | Incremet: %s"%[energy,increment])
 			
 			shield_animator.play("burst")
-			yield(shield_animator, "animation_finished")
+			await shield_animator.animation_finished
 			modulate_shield(true)
 			shield_bubble.energy = energy

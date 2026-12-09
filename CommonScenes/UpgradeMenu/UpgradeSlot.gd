@@ -1,11 +1,11 @@
-extends Sprite
+extends Sprite2D
 
 #internal nodes
 var animator
 
 func _ready():
 	#instantiating internal nodes
-	animator = self.get_node("AnimationPlayer")
+	animator = get_node("AnimationPlayer")
 	animator.play("base")
 
 func apply_upgrade():
@@ -19,4 +19,3 @@ func base_slot():
 
 func confirm_upgrade():
 	animator.play("confirmed")
-

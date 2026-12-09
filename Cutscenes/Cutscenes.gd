@@ -1,3 +1,4 @@
+class_name Cutscene
 extends CanvasLayer
 
 signal cutscene_ended
@@ -10,12 +11,12 @@ var next_button
 
 # array of animations, 0 must always be "00_base" and 1 must always be "01_fade"
 # and the fade in step should only animate the opacity of the parent node so it can be used both for fade ins or outs
-var animator_steps
+var animator_steps: PackedStringArray
 var current_step
 
 func _ready():
 	get_tree().set_pause(true)
-	set_process_input(true)
+	set_process_unhandled_input(true)
 	
 	next_button = get_node("Buttons/Next")
 	next_button.grab_focus()
@@ -40,6 +41,10 @@ func setup_next_scene_animator():
 	#print("Cutscenes.gd | Setup Next scene animator: %s"%current_scene)
 	current_animator = scenes[current_scene].get_node("AnimationPlayer")
 	animator_steps = current_animator.get_animation_list()
+	for index in range(animator_steps.size()-1, -1, -1):
+		var anim_name: StringName = animator_steps[index]
+		if anim_name == &"RESET":
+			animator_steps.remove_at(index)
 	current_step = 1
 	_play_current_animation()
 	#add 1 because the fade anmation automatically transitions to the next one
@@ -81,7 +86,7 @@ func go_to_next_scene():
 func fade_out_current_scene():
 	var fade_out_scene = scenes[current_scene]
 	current_animator.play_backwards(animator_steps[1])
-	yield(current_animator, "animation_finished")
+	await current_animator.animation_finished
 	fade_out_scene.hide()
 
 func has_more_scenes():
@@ -89,8 +94,9 @@ func has_more_scenes():
 
 
 func close():
+	set_process_unhandled_input(false)
 	get_tree().set_pause(false)
-	emit_signal("cutscene_ended")
+	cutscene_ended.emit()
 	if get_tree().get_current_scene() == self:
 		for child in get_children():
 			child.hide()

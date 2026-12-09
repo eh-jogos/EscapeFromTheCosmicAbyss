@@ -21,13 +21,12 @@ func _ready():
 	
 	_on_PipeTentacles_Reset()
 	
-	if not tentacle_trigger.is_connected("body_entered",self,"_on_TentacleTrigger"):
-		tentacle_trigger.connect("body_entered",self,"_on_TentacleTrigger")
+	Utilities.connect_to(tentacle_trigger.body_entered, _on_TentacleTrigger)
 	
 	randomize()
 
 func initialize_node_variables():
-	tentacle_pipe = self.get_parent()
+	tentacle_pipe = get_parent()
 	collision_top = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleTopStatic")
 	collision_bottom = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic")
 	tentacle_position = tentacle_pipe.get_node("TentaclePath/TentaclePosition")
@@ -37,7 +36,7 @@ func initialize_node_variables():
 	animation2 = tentacle_pipe.get_node("AnimationPlayer2")
 	
 	tentacle_trigger = \
-			self.get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
+			get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
 #	print(tentacle_trigger.get_name())
 
 
@@ -46,7 +45,7 @@ func _on_TentacleTrigger( body ):
 		animation.play("spawn")
 		animation1.play("spawn")
 		animation2.play("spawn")
-		tentacle_position.set_unit_offset(rand_range(0.0,1.0))
+		tentacle_position.set_progress_ratio(randf_range(0.0,1.0))
 	pass
 
 
@@ -54,7 +53,7 @@ func _on_PipeTentacles_Reset():
 	animation.play("hidden")
 	animation1.play("hidden")
 	animation2.play("hidden")
-	tentacle_position.set_unit_offset(0.5)
+	tentacle_position.set_progress_ratio(0.5)
 
 
 func _on_player_pass( body ):
@@ -87,7 +86,7 @@ func _on_kill_player(body, offset_y):
 	animation.play("kill_player")
 	animation1.play("kill_player")
 	animation2.play("kill_player")
-	yield(animation, "animation_finished")
+	await animation.animation_finished
 	tentacle_pipe._on_player_killed()
 
 func _on_PipeTentacles_Die():

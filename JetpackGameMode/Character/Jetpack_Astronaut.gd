@@ -1,9 +1,10 @@
-extends KinematicBody2D
+class_name Player
+extends CharacterBody2D
 
 signal dashing(boolean)
 
-export(int) var min_speed = 4
-export(bool) var is_invincible = false
+@export var min_speed: int = 4
+@export var is_invincible: bool = false
 
 const OVERHEAT_THRESHOLD = 80
 
@@ -12,8 +13,8 @@ var bullet = preload("res://JetpackGameMode/Character/Bullet_RayCast.tscn")
 
 
 # Paths to Outer Nodes I'll interact with
-export var path_game: NodePath
-export var path_points_label: NodePath
+@export var path_game: NodePath
+@export var path_points_label: NodePath
 
 # Outer Nodes I'll interact with
 var game
@@ -23,8 +24,8 @@ var points_label
 var overheat_bar
 var overheat_bar_animator
 var jet_particles
-var dash_particles: Particles2D
-var charge_particles: Particles2D
+var dash_particles: GPUParticles2D
+var charge_particles: GPUParticles2D
 var jet_sfx
 var body_animator
 var arms_animator
@@ -34,7 +35,7 @@ var shield
 # Player FLAGS?
 var overheated = false
 var undashable = false
-var dashing = false
+var is_dashing = false
 var is_dead = false
 var falling = true
 var shooting = false
@@ -42,13 +43,13 @@ var is_bouncing = false
 
 
 # "Stats" Variables?
-var gravity = 1200.0
-var speed_y = -900.0
-var dash_modifier = 90.0
-var base_dash_cost = 50
-var dash_cost_decrement = 6.4 # so that at max upgrade, dash cost is 18
-var dash_cost
-var speed_x 
+var gravity: float = 1200.0
+var speed_y: float = -900.0
+var dash_modifier: float = 90.0
+var base_dash_cost: float = 50.0
+var dash_cost_decrement: float = 6.4 # so that at max upgrade, dash cost is 18
+var dash_cost: float
+var speed_x: float
 var shield_energy
 var laser_strength
 var cooldown
@@ -59,7 +60,7 @@ var unit = Vector2(97.0,89.0)
 var gravity_force = 40.0*unit.y
 var jetpack_force = -90.0*unit.y
 
-var speed = Vector2(0, 0)
+var speed: Vector2 = Vector2(0, 0)
 
 func _ready():
 	# Outer Nodes
@@ -69,16 +70,16 @@ func _ready():
 	# Inside Nodes
 	overheat_bar = get_node("OverheatBar")
 	overheat_bar_animator = get_node("OverheatBar/AnimationPlayer")
-	jet_particles = self.get_node("Skin/JetParticles")
+	jet_particles = get_node("Skin/JetParticles")
 	jet_sfx = jet_particles.get_node("SamplePlayer")
 	dash_particles = get_node("Skin/FinalSkin/DashParticles")
 	dash_particles.emitting = false
 	charge_particles = get_node("Skin/FinalSkin/ChargeParticles")
 	charge_particles.emitting = false
-	body_animator = self.get_node("BodyAnimator")
-	arms_animator = self.get_node("ArmsAnimator")
-	bullet_spawn = self.get_node("Skin/BulletSpawn")
-	shield = self.get_node("Shield")
+	body_animator = get_node("BodyAnimator")
+	arms_animator = get_node("ArmsAnimator")
+	bullet_spawn = get_node("Skin/BulletSpawn")
+	shield = get_node("Shield")
 	
 	falling = true
 	body_animator.play("falling")
@@ -89,8 +90,8 @@ func _ready():
 	
 	set_physics_process(true)
 	set_process_input(true)
+	Utilities.connect_to(Global.update_invincibility, _on_update_invincibility)
 	
-	Global.connect("update_invincibility", self, "_on_update_invincibility")
 	if OS.is_debug_build():
 		if Global.is_invincible:
 			is_invincible = Global.is_invincible
@@ -98,21 +99,21 @@ func _ready():
 		is_invincible = Global.is_invincible
 
 
-func _physics_process(delta):
+func _physics_process(delta: float):
 	if game.get_game_state() != game.STATE.Playing and game.get_game_state() != game.STATE.Tutorial:
 		return
 	
 	SoundManager.reset_ui_bus_effects()
 	
 	var heat = overheat_bar.get_value()
-	if not dashing:
+	if not is_dashing:
 		heat = max(heat-cooldown, 0)
 	
 	handle_overheat_bar_color(heat)
 	
 	speed.y += delta * gravity_force
 	
-	if Input.is_action_pressed("boost") and not overheated and not dashing:
+	if Input.is_action_pressed("boost") and not overheated and not is_dashing:
 		heat = handle_boost(delta, heat)
 	else:
 		jet_particles.set_emitting(false)
@@ -125,18 +126,18 @@ func _physics_process(delta):
 		if can_dash(heat):
 	#		print("DASH!")
 			heat = handle_dash(delta, dash_force, heat)
-		elif not overheated and not dashing:
+		elif not overheated and not is_dashing:
 			heat = handle_boost(delta, heat)
 	
-	if dashing:
+	if is_dashing:
 		if speed.x > speed_x*unit.x:
 			speed.x -= (dash_force/20)*delta
 #			print(speed.x)
 			speed.y = 0
 		else:
-			dashing = false
-			dash_particles.emitting = dashing
-			emit_signal("dashing", dashing)
+			is_dashing = false
+			dash_particles.emitting = is_dashing
+			dashing.emit(is_dashing)
 			speed.x += speed_x*unit.x*delta
 			speed.x = clamp(speed.x, 0, speed_x*unit.x)
 	else:
@@ -158,24 +159,24 @@ func _physics_process(delta):
 		if not shooting:
 			arms_animator.play("rise_to_fall")
 	
-	var motion = speed * delta
+	var motion: Vector2 = speed * delta
 	#print("Motion: %s"%[motion])
-	var collision = self.move_and_collide(motion)
+	var collision: = move_and_collide(motion)
 	
 	if collision != null:
 		
-		motion = collision.remainder
-		var collider = collision.collider
+		motion = collision.get_remainder()
+		var collider: Node2D = collision.get_collider()
 		#print(collider.get_name())
 		if collider.is_in_group("enemy") and not is_dead and shield_energy > 0:
 			#print("Shield Protected")
 			take_hit()
 			
-			var normal = collision.normal
+			var normal = collision.get_normal()
 			var final_motion = motion.slide(normal)
 			
-			if collider.has_method("die"):
-				collider.die()
+			if collider.has_method("obstacle_killed"):
+				collider.obstacle_killed()
 			else:
 				if speed.y > 0:
 					speed.y *= -5
@@ -185,7 +186,8 @@ func _physics_process(delta):
 					speed.y *= -2
 					#print("Rising | speed.y: %s"%[speed.y])
 			
-			self.move_and_slide(final_motion)
+			set_velocity(final_motion)
+			move_and_slide()
 			
 		elif collider.is_in_group("enemy") and not is_dead and not is_invincible:
 			#print("Shield Energy at death: %s"%[shield_energy])
@@ -193,16 +195,18 @@ func _physics_process(delta):
 			game.set_game_state("GameOver")
 			set_physics_process(false)
 			set_process_input(false)
-			self.hide()
+			hide()
 			
-			var offset = self.global_position
+			var offset = global_position
 			collider.kill_player(offset)
 #			queue_free()
 			
 		else: 
-			var normal = collision.normal
+			var normal = collision.get_normal()
 			motion = normal.slide(motion)
-			motion = self.move_and_slide(motion)
+			set_velocity(motion)
+			move_and_slide()
+			motion = velocity
 
 
 func handle_overheat_bar_color(heat): 
@@ -240,21 +244,21 @@ func handle_boost(delta, heat):
 	if heat >= 100:
 		heat = 100
 		overheated = true
-		dashing = false
-		dash_particles.emitting = dashing
+		is_dashing = false
+		dash_particles.emitting = is_dashing
 	
 	return heat
 
 
 func handle_dash(delta, dash_force, heat):
-	dashing = true
-	emit_signal("dashing", dashing)
+	is_dashing = true
+	dashing.emit(is_dashing)
 	
 	var dash_sfx = $SfxLibrary/Dash
 	dash_sfx.play()
 	
 	speed.x = (10*unit.x)+(dash_force*delta)
-	#print("Node: %s | Speed.x: %s"%[self.get_name(), speed.x])
+	#print("Node: %s | Speed.x: %s"%[get_name(), speed.x])
 	speed.y = 0
 	
 	if not is_invincible:
@@ -263,9 +267,9 @@ func handle_dash(delta, dash_force, heat):
 	if heat >= 100:
 		heat = 100
 		overheated = true
-		dashing = false
+		is_dashing = false
 	
-	dash_particles.emitting = dashing
+	dash_particles.emitting = is_dashing
 	
 	return heat
 
@@ -276,22 +280,21 @@ func _input(event):
 		return
 	
 	if event.is_action_pressed("shoot") and game.ammunition.has_ammo() and not shooting:
-		#game.dash_score()
 		shooting = true
 		game.ammunition.use_ammo()
 		arms_animator.play("shooting")
 		
-		var new_bullet = bullet.instance()
+		var new_bullet = bullet.instantiate()
 		bullet_spawn.add_child(new_bullet)
 		new_bullet.set_laser_strength(laser_strength)
 		
-		if not new_bullet.is_connected("laser_end",self, "stop_shooting"):
-			new_bullet.connect("laser_end", self, "stop_shooting")
+		Utilities.connect_to(new_bullet.laser_end, stop_shooting)
+
 
 func stop_shooting():
 	shooting = false
 	arms_animator.play("reloading")
-	yield(arms_animator, "animation_finished")
+	await arms_animator.animation_finished
 	var current_anim = body_animator.assigned_animation
 	var current_anim_pos = body_animator.current_animation_position
 	
@@ -318,7 +321,7 @@ func reset_y():
 
 
 func can_dash(heat):
-	return (not dashing or is_invincible) \
+	return (not is_dashing or is_invincible) \
 			and not overheated and heat <= OVERHEAT_THRESHOLD-dash_cost 
 
 

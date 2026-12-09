@@ -1,12 +1,12 @@
 extends Node2D
 
-export(String, FILE) var main_menu_path
+@export_file var main_menu_path
 
-var replay_btn
-var upgrade_btn
+var replay_btn: BasicGameButton
+var upgrade_btn: BasicGameButton
+var quit_btn: BasicGameButton
+var level_select_btn: BasicGameButton
 var notification_circle
-var level_select_btn
-var quit_btn
 var animator
 
 var last_focus
@@ -36,17 +36,17 @@ var upgrade_path = "res://CommonScenes/UpgradeMenu/UpgradeMenu.tscn"
 var level_select_path = "res://CommonScenes/LevelSelectMenu/LevelSelectMenu.tscn"
 
 func _ready():
-	replay_btn = self.get_node("ResultsContainer/Buttons/Replay")
-	upgrade_btn = self.get_node("ResultsContainer/Buttons/Upgrade")
+	replay_btn = get_node("ResultsContainer/Buttons/Replay")
+	upgrade_btn = get_node("ResultsContainer/Buttons/Upgrade")
 	notification_circle = $ResultsContainer/Buttons/Upgrade/NotificationCircle
-	level_select_btn = self.get_node("ResultsContainer/Buttons/LevelSelect")
-	quit_btn = self.get_node("ResultsContainer/Buttons/Quit")
-	animator = self.get_node("AnimationPlayer")
+	level_select_btn = get_node("ResultsContainer/Buttons/LevelSelect")
+	quit_btn = get_node("ResultsContainer/Buttons/Quit")
+	animator = get_node("AnimationPlayer")
 	
 	animator.assigned_animation = "base"
 	animator.seek(0,true)
 	
-	score_results = self.get_node("ResultsContainer/ScoreResults")
+	score_results = get_node("ResultsContainer/ScoreResults")
 	label_score = score_results.get_node("ScoreContainer/Score")
 	label_highscore = score_results.get_node("HighScoreContainer/Highscore")
 	upgrade_container = score_results.get_node("UpgradeContainer")
@@ -54,27 +54,26 @@ func _ready():
 	score_congrats = score_results.get_node("ScoreContainer/HighscoreText")
 	score_congrats.hide()
 	
-	time_results = self.get_node("ResultsContainer/TimeResults")
+	time_results = get_node("ResultsContainer/TimeResults")
 	label_time = time_results.get_node("TimeContainer/Time")
 	label_hightime = time_results.get_node("HighTimeContainer/HighTime")
 	time_congrats = time_results.get_node("TimeContainer/HightimeText")
 	time_congrats.hide()
 	
-	laps_results = self.get_node("ResultsContainer/LapsResults")
+	laps_results = get_node("ResultsContainer/LapsResults")
 	label_laps = laps_results.get_node("LapsContainer/Laps")
 	label_highlaps = laps_results.get_node("HighLapsContainer/HighLaps")
 	laps_congrats = laps_results.get_node("LapsContainer/HighlapsText")
 	laps_congrats.hide()
 	
-	game = get_parent().get_parent()
-	game_mode = game.game_mode
+	
 #	replay_btn.grab_focus()
+	Utilities.connect_to(upgrade_btn.focus_entered, _on_focus_enter)
+	Utilities.connect_to(level_select_btn.focus_entered, _on_focus_enter)
 	
-	if not upgrade_btn.is_connected("focus_entered",self,"_on_focus_enter"):
-		upgrade_btn.connect("focus_entered",self,"_on_focus_enter")
-	
-	if not level_select_btn.is_connected("focus_entered",self,"_on_focus_enter"):
-		level_select_btn.connect("focus_entered",self,"_on_focus_enter")
+	game = get_parent().get_parent()
+	await game.ready
+	game_mode = game.game_mode
 	
 	if game_mode == "story":
 		replay_btn.show()
@@ -95,8 +94,8 @@ func _ready():
 		time_results.hide()
 		laps_results.show()
 		
-		replay_btn.set_focus_neighbour(MARGIN_LEFT, quit_btn.get_path())
-		quit_btn.set_focus_neighbour(MARGIN_RIGHT, replay_btn.get_path())
+		replay_btn.set_focus_neighbor(SIDE_LEFT, quit_btn.get_path())
+		quit_btn.set_focus_neighbor(SIDE_RIGHT, replay_btn.get_path())
 	elif game_mode == "speedrun":
 		replay_btn.show()
 		upgrade_btn.hide()
@@ -107,8 +106,8 @@ func _ready():
 		time_results.show()
 		laps_results.hide()
 		
-		replay_btn.set_focus_neighbour(MARGIN_LEFT, quit_btn.get_path())
-		quit_btn.set_focus_neighbour(MARGIN_RIGHT, replay_btn.get_path())
+		replay_btn.set_focus_neighbor(SIDE_LEFT, quit_btn.get_path())
+		quit_btn.set_focus_neighbor(SIDE_RIGHT, replay_btn.get_path())
 
 
 func _unhandled_input(event) -> void:
@@ -119,7 +118,7 @@ func _unhandled_input(event) -> void:
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_pressed("ui_cancel"):
-		var focus_button: Button = quit_btn
+		var focus_button: BasicGameButton = quit_btn
 		if focus_button.has_focus():
 			_on_quit_pressed()
 		else:
@@ -165,7 +164,7 @@ func open():
 			game.highlaps = laps
 			Global.update_highlaps(laps)
 	
-	self.show()
+	show()
 	animator.play("open")
 	
 	game.set_game_state("GameOver")
@@ -187,7 +186,7 @@ func _on_quit_pressed():
 
 
 func resume_game():
-	self.hide()
+	hide()
 	get_tree().set_pause(false)
 
 func print_score(points, label):
@@ -223,18 +222,18 @@ func _on_upgrade_pressed():
 	var path = upgrade_path
 	last_focus = upgrade_btn
 	animator.play("fade out")
-	yield(animator, "animation_finished")
+	await animator.animation_finished
 	
-	self.hide()
+	hide()
 	ScreenManager.load_above(path, last_focus, self)
 
 
 func _on_focus_enter():
 #	print("FOCUS GRABBED")
 	if not visible:
-		self.show()
+		show()
 		animator.play_backwards("fade out")
-		yield(animator, "animation_finished")
+		await animator.animation_finished
 		
 		if not SoundManager.bgm_stream.is_playing():
 			SoundManager.pause_bgm()
@@ -248,7 +247,7 @@ func _on_LevelSelect_pressed():
 	var path = level_select_path
 	last_focus = level_select_btn
 	animator.play("fade out")
-	yield(animator, "animation_finished")
+	await animator.animation_finished
 	
-	self.hide()
+	hide()
 	ScreenManager.load_above(path, last_focus, self)

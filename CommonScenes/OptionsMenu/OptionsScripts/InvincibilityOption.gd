@@ -6,14 +6,9 @@ var arrows_highlight
 func _ready():
 	set_process_input(false)
 	
-	if not self.is_connected("mouse_entered",self,"_on_mouse_enter"):
-		self.connect("mouse_entered",self,"_on_mouse_enter")
-	
-	if not self.is_connected("focus_entered",self,"_on_focus_enter"):
-		self.connect("focus_entered",self,"_on_focus_enter")
-	
-	if not self.is_connected("focus_exited",self,"_on_focus_exit"):
-		self.connect("focus_exited",self,"_on_focus_exit")
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 	
 	is_invincible = Global.is_invincible
 	
@@ -33,10 +28,10 @@ func toggle_invincibility():
 	Global.is_invincible = !Global.is_invincible
 	is_invincible = Global.is_invincible
 	_update_text()
-	Global.emit_signal("update_invincibility")
+	Global.update_invincibility.emit()
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")
@@ -52,9 +47,9 @@ func _on_focus_exit():
 
 func _update_text():
 	if is_invincible:
-		self.set_text("Invincible: On")
+		set_text("Invincible: On")
 	else:
-		self.set_text("Invincible: Off")
+		set_text("Invincible: Off")
 
 func _on_ArrowsIndicator_right_pressed():
 	toggle_invincibility()
@@ -62,4 +57,3 @@ func _on_ArrowsIndicator_right_pressed():
 
 func _on_ArrowsIndicator_left_pressed():
 	toggle_invincibility()
-

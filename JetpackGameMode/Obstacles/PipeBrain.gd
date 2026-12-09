@@ -14,18 +14,19 @@ var tentacle_trigger
 # warning-ignore:unused_signal
 signal player_killed
 
-func _ready():
+
+func _ready() -> void:
 	initialize_node_variables()
 	
 	_on_PipeTentacles_Reset()
 	
-	if not tentacle_trigger.is_connected("body_entered",self,"_on_TentacleTrigger"):
-		tentacle_trigger.connect("body_entered",self,"_on_TentacleTrigger")
+	Utilities.connect_to(tentacle_trigger.body_entered, _on_TentacleTrigger)
 	
 	randomize()
 
-func initialize_node_variables():
-	tentacle_pipe = self.get_parent()
+
+func initialize_node_variables() -> void:
+	tentacle_pipe = get_parent()
 	collision_top = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleTopStatic")
 	collision_bottom = tentacle_pipe.get_node("TentaclePath/TentaclePosition/TentacleBottomStatic")
 	tentacle_position = tentacle_pipe.get_node("TentaclePath/TentaclePosition")
@@ -33,26 +34,27 @@ func initialize_node_variables():
 	animation = tentacle_pipe.get_node("AnimationPlayer")
 	
 	tentacle_trigger = \
-			self.get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
+			get_tree().get_root().get_node("JetpackGame").camera.get_node("TentacleTrigger")
 #	print(tentacle_trigger.get_name())
 
 
-func _on_TentacleTrigger( body ):
+func _on_TentacleTrigger( body ) -> void:
 	if body.is_in_group("pipes") and (body == collision_top or body == collision_bottom):
 		animation.play("spawn")
-		tentacle_position.set_unit_offset(rand_range(0.0,1.0))
-	pass
+		tentacle_position.set_progress_ratio(randf_range(0.0,1.0))
 
 
-func _on_PipeTentacles_Reset():
+func _on_PipeTentacles_Reset() -> void:
 	animation.play("hidden")
-	tentacle_position.set_unit_offset(0.5)
+	tentacle_position.set_progress_ratio(0.5)
 
-func _on_player_pass( body ):
+
+func _on_player_pass(body) -> void:
 	if body.is_in_group("player"):
 		tentacle_pipe.scored()
 
-func _on_kill_player(body, offset_y):
+
+func _on_kill_player(body, offset_y) -> void:
 	#print(offset_y)
 	#print(tentacle_position.get_global_position().y)  #-- NOTE: Automatically converted by Godot 2 to 3 converter, please review
 	var tentacle_top
@@ -75,18 +77,19 @@ func _on_kill_player(body, offset_y):
 	dead_player.show()
 	
 	animation.play("kill_player")
-	yield(animation, "animation_finished")
+	await animation.animation_finished
 	tentacle_pipe._on_player_killed()
 
-func _on_PipeTentacles_Die():
+
+func _on_PipeTentacles_Die() -> void:
 	#print("Signal 'Die' Received")
 	animation.play("die")
 
-func go_to_idle():
+
+func go_to_idle() -> void:
 	animation.play("idle")
 
 
-func _on_VisibilityNotifier2D_exit_screen():
+func _on_VisibilityNotifier2D_exit_screen() -> void:
 	#print("Kill")
 	tentacle_pipe.queue_free()
-

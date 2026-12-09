@@ -9,15 +9,16 @@ extends BaseArrowsButton
 # public variables
 # private variables
 # onready variables
-onready var animator = $ControlTypeSelector
+@onready var animator = $ControlTypeSelector
 ### ---------------------------------------
 
 
 ### Built in Engine Methods ---------------
 
 func _ready():
-	JoypadSupport.connect("joypad_connected", self, "_on_JoypadSupport_joypad_connected")
-	JoypadSupport.connect("joypad_disconnected", self, "_on_JoypadSupport_joypad_disconnected")
+	super()
+	Utilities.connect_to(JoypadSupport.joypad_connected, _on_JoypadSupport_joypad_connected)
+	Utilities.connect_to(JoypadSupport.joypad_disconnected, _on_JoypadSupport_joypad_disconnected)
 	
 	if JoypadSupport.get_joypad_type() == JS_JoypadIdentifier.JoyPads.NO_JOYPAD:
 		animator.play("keyboard_menu")
@@ -57,5 +58,3 @@ func _on_JoypadSupport_joypad_disconnected() -> void:
 	animator.play("keyboard_menu")
 
 ### ---------------------------------------
-
-

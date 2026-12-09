@@ -1,15 +1,15 @@
 extends Button
 
 # class member variables go here, for example:
-export(NodePath) var max_speed_path
-onready var max_speed = get_node(max_speed_path)
+@export var max_speed_path: NodePath
+@onready var max_speed = get_node(max_speed_path)
 
 var upgrade_brain
 var stat_bar
 var stat_value
 
-onready var plus = get_node("Plus")
-onready var minus = get_node("Minus")
+@onready var plus = get_node("Plus")
+@onready var minus = get_node("Minus")
 
 ##################
 # Custom Methods #
@@ -133,17 +133,12 @@ func handle_button_states(value, max_stats):
 func _ready():
 	set_process_input(false)
 	
-	upgrade_brain = self.get_parent().get_parent()
-	stat_bar = self.get_node("UpgradeBar")
+	upgrade_brain = get_parent().get_parent()
+	stat_bar = get_node("UpgradeBar")
 	
-	if not self.is_connected("mouse_entered",self,"_on_mouse_enter"):
-		self.connect("mouse_entered",self,"_on_mouse_enter")
-	
-	if not self.is_connected("focus_entered",self,"_on_focus_enter"):
-		self.connect("focus_entered",self,"_on_focus_enter")
-	
-	if not self.is_connected("focus_exited",self,"_on_focus_exit"):
-		self.connect("focus_exited",self,"_on_focus_exit")
+	Utilities.connect_to(mouse_entered, _on_mouse_enter)
+	Utilities.connect_to(focus_entered, _on_focus_enter)
+	Utilities.connect_to(focus_exited, _on_focus_exit)
 
 
 func _input(event):
@@ -153,13 +148,13 @@ func _input(event):
 		_on_Minus_pressed()
 
 func _on_Plus_pressed():
-	self.increase_bar()
+	increase_bar()
 
 func _on_Minus_pressed():
-	self.decrease_bar()
+	decrease_bar()
 
 func _on_mouse_enter():
-	self.grab_focus()
+	grab_focus()
 
 func _on_focus_enter():
 	#print("FOCUS GRABBED")
@@ -168,8 +163,8 @@ func _on_focus_enter():
 	plus.simulate_hover()
 	minus.simulate_hover()
 	
-	self.get_node("AnimationPlayer").play("blink")
-	self.get_node("ArrowsIndicator").show_highlight()
+	get_node("AnimationPlayer").play("blink")
+	get_node("ArrowsIndicator").show_highlight()
 
 func _on_focus_exit():
 	#print("FOCUS LOST")
@@ -179,5 +174,5 @@ func _on_focus_exit():
 	minus.reset()
 	
 	SoundManager.play_sfx("Select")
-	self.get_node("AnimationPlayer").play("base")
-	self.get_node("ArrowsIndicator").stop_highlight()
+	get_node("AnimationPlayer").play("base")
+	get_node("ArrowsIndicator").stop_highlight()

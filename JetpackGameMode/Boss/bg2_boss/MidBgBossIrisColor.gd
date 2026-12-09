@@ -1,4 +1,4 @@
-extends AnimatedSprite
+extends AnimatedSprite2D
 
 
 func _ready():
@@ -8,4 +8,3 @@ func _ready():
 
 func colors_changed():
 	self_modulate = Global.savedata.colors.mid_bg_boss.iris
-

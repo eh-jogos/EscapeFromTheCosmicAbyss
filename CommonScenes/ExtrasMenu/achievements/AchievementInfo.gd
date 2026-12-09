@@ -7,14 +7,16 @@ extends VBoxContainer
 # constants
 # public variables - order: export > normal var > onready 
 # private variables - order: export > normal var > onready 
-onready var _title = $Title
-onready var _description = $Description
+@onready var _title = $Title
+@onready var _description = $Description
 ### ---------------------------------------
 
 
 ### Built in Engine Methods ---------------
+
 func _ready():
-	Global.connect("achievement_info_sent", self, "_on_Global_achievement_info_sent")
+	Utilities.connect_to(Global.achievement_info_sent, _on_Global_achievement_info_sent)
+
 ### ---------------------------------------
 
 
@@ -24,6 +26,7 @@ func _ready():
 
 
 ### Private Methods -----------------------
+
 func _on_Global_achievement_info_sent(title: String, description: String):
 	_title.text = title
 	_description.text = description

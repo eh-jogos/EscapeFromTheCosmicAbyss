@@ -1,26 +1,24 @@
 class_name BasicGameButton
 extends BaseButton
 
-export(String, "Confirm", "Change") var pressed_sfx = "Change"
+@export_enum("Confirm", "Change") var pressed_sfx = "Change"
 
 func _ready():
-	self.connect("mouse_entered",self,"_on_mouse_entered")
-	if not self.is_connected("focus_entered", self, "_on_focus_entered"):
-		self.connect("focus_entered", self, "_on_focus_entered")
+	Utilities.connect_to(mouse_entered, _on_mouse_entered)
+	Utilities.connect_to(focus_entered, _on_focus_entered)
 
 
 func _on_focus_entered():
+	# TODO This should probably be somewhere else
 	SoundManager.stop_preview_bgm()
 	
-	if not self.is_connected("focus_exited", self, "_on_focus_exited"):
-		self.connect("focus_exited", self, "_on_focus_exited")
-	if not self.is_connected("pressed", self, "_on_pressed"):
-		self.connect("pressed", self, "_on_pressed")
+	Utilities.connect_to(focus_exited, _on_focus_exited)
+	Utilities.connect_to(pressed, _on_pressed)
 
 
 func _on_mouse_entered():
 	if not disabled:
-		self.grab_focus()
+		grab_focus()
 
 
 func _on_focus_exited():
@@ -29,14 +27,11 @@ func _on_focus_exited():
 
 
 func _on_pressed():
-	if self.is_connected("focus_exited", self, "_on_focus_exited"):
-		self.disconnect("focus_exited", self, "_on_focus_exited")
+	Utilities.disconnect_from(focus_exited, _on_focus_exited)
 	
 	if pressed_sfx == "Confirm":
 		SoundManager.play_sfx(pressed_sfx)
 	else:
 		SoundManager.play_sfx(pressed_sfx, true)
-		yield(get_tree(), "idle_frame")
-		if not self.is_connected("focus_exited", self, "_on_focus_exited"):
-			self.connect("focus_exited", self, "_on_focus_exited")
-	
+		await get_tree().process_frame
+		Utilities.connect_to(focus_exited, _on_focus_exited)

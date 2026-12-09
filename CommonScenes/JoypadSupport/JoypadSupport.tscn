@@ -1,352 +1,282 @@
-[gd_scene load_steps=178 format=2]
+[gd_scene load_steps=104 format=3 uid="uid://cp20rmg6cov8t"]
 
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_6.png" type="Texture" id=1]
-[ext_resource path="res://CommonScenes/JoypadSupport/PressAnyInput.gd" type="Script" id=2]
-[ext_resource path="res://CommonScenes/JoypadSupport/JoypadSupport.gd" type="Script" id=3]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_0.png" type="Texture" id=4]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_1.png" type="Texture" id=5]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_2.png" type="Texture" id=6]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_3.png" type="Texture" id=7]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_4.png" type="Texture" id=8]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_5.png" type="Texture" id=9]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_7.png" type="Texture" id=10]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_8.png" type="Texture" id=11]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_9.png" type="Texture" id=12]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_BackSlash.png" type="Texture" id=13]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Left.png" type="Texture" id=14]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Simple.png" type="Texture" id=15]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_A.png" type="Texture" id=16]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Alt.png" type="Texture" id=17]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Down.png" type="Texture" id=18]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Left.png" type="Texture" id=19]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Right.png" type="Texture" id=20]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Up.png" type="Texture" id=21]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Asterisk.png" type="Texture" id=22]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_B.png" type="Texture" id=23]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Backspace_Alt.png" type="Texture" id=24]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Bracket_Left.png" type="Texture" id=25]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Bracket_Right.png" type="Texture" id=26]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_C.png" type="Texture" id=27]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Caps_Lock.png" type="Texture" id=28]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Command.png" type="Texture" id=29]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Ctrl.png" type="Texture" id=30]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_D.png" type="Texture" id=31]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Del.png" type="Texture" id=32]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_E.png" type="Texture" id=33]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_End.png" type="Texture" id=34]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Enter_Alt.png" type="Texture" id=35]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Enter_Tall.png" type="Texture" id=36]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Esc.png" type="Texture" id=37]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F1.png" type="Texture" id=38]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F2.png" type="Texture" id=39]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F3.png" type="Texture" id=40]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F4.png" type="Texture" id=41]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F5.png" type="Texture" id=42]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F6.png" type="Texture" id=43]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F7.png" type="Texture" id=44]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F8.png" type="Texture" id=45]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F9.png" type="Texture" id=46]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F10.png" type="Texture" id=47]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F11.png" type="Texture" id=48]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F12.png" type="Texture" id=49]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F.png" type="Texture" id=50]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_G.png" type="Texture" id=51]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_H.png" type="Texture" id=52]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Home.png" type="Texture" id=53]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_I.png" type="Texture" id=54]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Insert.png" type="Texture" id=55]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_J.png" type="Texture" id=56]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_K.png" type="Texture" id=57]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_L.png" type="Texture" id=58]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_M.png" type="Texture" id=59]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Mark_Left.png" type="Texture" id=60]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Mark_Right.png" type="Texture" id=61]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Minus.png" type="Texture" id=62]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_N.png" type="Texture" id=63]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Num_Lock.png" type="Texture" id=64]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_O.png" type="Texture" id=65]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_P.png" type="Texture" id=66]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Page_Down.png" type="Texture" id=67]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Page_Up.png" type="Texture" id=68]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Plus.png" type="Texture" id=69]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Plus_Tall.png" type="Texture" id=70]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Print_Screen.png" type="Texture" id=71]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Q.png" type="Texture" id=72]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Question.png" type="Texture" id=73]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Quote.png" type="Texture" id=74]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_R.png" type="Texture" id=75]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_S.png" type="Texture" id=76]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Semicolon.png" type="Texture" id=77]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Shift.png" type="Texture" id=78]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Middle.png" type="Texture" id=79]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Slash.png" type="Texture" id=80]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Space.png" type="Texture" id=81]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_T.png" type="Texture" id=82]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Tab.png" type="Texture" id=83]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Tilda.png" type="Texture" id=84]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_U.png" type="Texture" id=85]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_V.png" type="Texture" id=86]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_W.png" type="Texture" id=87]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Win.png" type="Texture" id=88]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_X.png" type="Texture" id=89]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Y.png" type="Texture" id=90]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Z.png" type="Texture" id=91]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Right.png" type="Texture" id=92]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_X.png" type="Texture" id=93]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Dpad_Right.png" type="Texture" id=94]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Square.png" type="Texture" id=95]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Y.png" type="Texture" id=96]
-[ext_resource path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_JoypadIdentifier.gd" type="Script" id=97]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Left_Stick.png" type="Texture" id=98]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_LT.png" type="Texture" id=99]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Minus.png" type="Texture" id=100]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Plus.png" type="Texture" id=101]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_RB.png" type="Texture" id=102]
-[ext_resource path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_InputMapProfiles.gd" type="Script" id=103]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Right_Stick.png" type="Texture" id=104]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_RT.png" type="Texture" id=105]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_LB.png" type="Texture" id=106]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Left_Stick.png" type="Texture" id=107]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Options.png" type="Texture" id=108]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Right_Stick.png" type="Texture" id=109]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Dpad_Right.png" type="Texture" id=110]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Dpad_Up.png" type="Texture" id=111]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Dpad_Up.png" type="Texture" id=112]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Dpad.png" type="Texture" id=113]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Dpad_Left.png" type="Texture" id=114]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Circle.png" type="Texture" id=115]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_R1.png" type="Texture" id=116]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_A.png" type="Texture" id=117]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Dpad_Up.png" type="Texture" id=118]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Y.png" type="Texture" id=119]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Menu.png" type="Texture" id=120]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_RB.png" type="Texture" id=121]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_RT.png" type="Texture" id=122]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Right_Stick.png" type="Texture" id=123]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Dpad_Left.png" type="Texture" id=124]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Windows.png" type="Texture" id=125]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Left_Stick.png" type="Texture" id=126]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_X.png" type="Texture" id=127]
-[ext_resource path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_Config.gd" type="Script" id=128]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Left_Stick_Up.png" type="Texture" id=129]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_LB.png" type="Texture" id=130]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Triangle.png" type="Texture" id=131]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_B.png" type="Texture" id=132]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Dpad.png" type="Texture" id=133]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_R2.png" type="Texture" id=134]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Dpad_Down.png" type="Texture" id=135]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_LT.png" type="Texture" id=136]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Square.png" type="Texture" id=137]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Dpad_Left.png" type="Texture" id=138]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Dpad_Down.png" type="Texture" id=139]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Dpad_Right.png" type="Texture" id=140]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Touch_Pad.png" type="Texture" id=141]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Dpad.png" type="Texture" id=142]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_L1.png" type="Texture" id=143]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Right_Stick_Left.png" type="Texture" id=144]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_L2.png" type="Texture" id=145]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_B.png" type="Texture" id=146]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Cross.png" type="Texture" id=147]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Share.png" type="Texture" id=148]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Dpad_Down.png" type="Texture" id=149]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_A.png" type="Texture" id=150]
-[ext_resource path="res://Fonts/OrbitronBlack60.font" type="BitmapFont" id=151]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Left_Stick_Down.png" type="Texture" id=152]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Right_Stick_Down.png" type="Texture" id=153]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Left_Stick_Left.png" type="Texture" id=154]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Right_Stick_Up.png" type="Texture" id=155]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Left_Stick_Right.png" type="Texture" id=156]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/PS4/PS4_Right_Stick_Right.png" type="Texture" id=157]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Left_Stick_Left.png" type="Texture" id=158]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Left_Stick_Right.png" type="Texture" id=159]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Right_Stick_Left.png" type="Texture" id=160]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Right_Stick_Left.png" type="Texture" id=161]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Left_Stick_Left.png" type="Texture" id=162]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Right_Stick_Up.png" type="Texture" id=163]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Right_Stick_Up.png" type="Texture" id=164]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Right_Stick_Right.png" type="Texture" id=165]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Right_Stick_Right.png" type="Texture" id=166]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Left_Stick_Down.png" type="Texture" id=167]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Right_Stick_Down.png" type="Texture" id=168]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Right_Stick_Down.png" type="Texture" id=169]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Left_Stick_Up.png" type="Texture" id=170]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Left_Stick_Up.png" type="Texture" id=171]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Xbox One/XboxOne_Left_Stick_Down.png" type="Texture" id=172]
-[ext_resource path="res://CommonScenes/JoypadSupport/Prompts/Switch/Switch_Left_Stick_Right.png" type="Texture" id=173]
+[ext_resource type="Texture2D" uid="uid://bylt87j1e8nk7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_6.png" id="1"]
+[ext_resource type="Script" uid="uid://mpdqdh0h71ph" path="res://CommonScenes/JoypadSupport/PressAnyInput.gd" id="2"]
+[ext_resource type="Script" uid="uid://5ngnvv3wog38" path="res://CommonScenes/JoypadSupport/JoypadSupport.gd" id="3"]
+[ext_resource type="Resource" uid="uid://cel2sy4gde8u6" path="res://CommonScenes/JoypadSupport/Resources/PS4_prompt_gallery.tres" id="3_owwjy"]
+[ext_resource type="Texture2D" uid="uid://cjsyfof30uuth" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_0.png" id="4"]
+[ext_resource type="Resource" uid="uid://suudij0gjmtu" path="res://CommonScenes/JoypadSupport/Resources/XOne_prompt_gallery.tres" id="4_4jx41"]
+[ext_resource type="Texture2D" uid="uid://bf1ngl7uqlwoq" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_1.png" id="5"]
+[ext_resource type="Resource" uid="uid://y8ofpvf6iiu0" path="res://CommonScenes/JoypadSupport/Resources/switch_prompt_gallery.tres" id="5_58dc1"]
+[ext_resource type="Texture2D" uid="uid://cptpxk3nkh8wc" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_2.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://csuhffm2oj7mo" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_3.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://bu25fkik0mm8m" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_4.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://boyb08jbr2m6a" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_5.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://shkky58ruji0" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_7.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://lyy3m5rh31wg" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_8.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cb20b28she8pk" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_9.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://bk5c6poj8y4w3" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_BackSlash.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://3cv1nv0m5um0" path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Left.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://dja0kmpi4m01b" path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Simple.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://esn81kfd0twa" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_A.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://c2r0lk51umjkw" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Alt.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://c50eb8qdkw5mj" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Down.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://dbfiohxa3ht3c" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Left.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://cuun8tq2owqlg" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Right.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://byeeapkyohoy" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Arrow_Up.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://un61h27t6vjq" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Asterisk.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://qyek6fq0k0nw" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_B.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://vk0l2hcliwk4" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Backspace_Alt.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://77s7w84jmgsx" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Bracket_Left.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://cki4kkdubom17" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Bracket_Right.png" id="26"]
+[ext_resource type="Texture2D" uid="uid://csmjivqwy0aq7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_C.png" id="27"]
+[ext_resource type="Texture2D" uid="uid://4da52roj4mc2" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Caps_Lock.png" id="28"]
+[ext_resource type="Texture2D" uid="uid://d1dpvvjmftys7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Ctrl.png" id="30"]
+[ext_resource type="Texture2D" uid="uid://dy7lrxncf3ti6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_D.png" id="31"]
+[ext_resource type="Texture2D" uid="uid://bhtu4cpoh7m7c" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Del.png" id="32"]
+[ext_resource type="Texture2D" uid="uid://b78e451tvrmwf" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_E.png" id="33"]
+[ext_resource type="Texture2D" uid="uid://byv2u20ea6xgt" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_End.png" id="34"]
+[ext_resource type="Texture2D" uid="uid://dnep67n4e7ae0" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Enter_Alt.png" id="35"]
+[ext_resource type="Texture2D" uid="uid://vgk58aoerju4" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Enter_Tall.png" id="36"]
+[ext_resource type="Texture2D" uid="uid://dd8l2vsby3xc6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Esc.png" id="37"]
+[ext_resource type="Texture2D" uid="uid://drhyhqni3m5ek" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F1.png" id="38"]
+[ext_resource type="Texture2D" uid="uid://h4qr56nyobgl" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F2.png" id="39"]
+[ext_resource type="Texture2D" uid="uid://b2b0fi7781xfh" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F3.png" id="40"]
+[ext_resource type="Texture2D" uid="uid://sribm7e4xpt6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F4.png" id="41"]
+[ext_resource type="Texture2D" uid="uid://ms2xrlla6csr" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F5.png" id="42"]
+[ext_resource type="Texture2D" uid="uid://u758vxlop7xt" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F6.png" id="43"]
+[ext_resource type="Texture2D" uid="uid://bjhyk0k4m12rq" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F7.png" id="44"]
+[ext_resource type="Texture2D" uid="uid://cv0xgn1hqx7qw" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F8.png" id="45"]
+[ext_resource type="Texture2D" uid="uid://mt57obun05n6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F9.png" id="46"]
+[ext_resource type="Texture2D" uid="uid://d3ar03rfh78e3" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F10.png" id="47"]
+[ext_resource type="Texture2D" uid="uid://b3jqepi6einsf" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F11.png" id="48"]
+[ext_resource type="Texture2D" uid="uid://27wxdyoiv1rc" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F12.png" id="49"]
+[ext_resource type="Texture2D" uid="uid://ccpfxdxpuf5ck" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_F.png" id="50"]
+[ext_resource type="Texture2D" uid="uid://mp8whv38rh15" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_G.png" id="51"]
+[ext_resource type="Texture2D" uid="uid://oot5d24mm515" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_H.png" id="52"]
+[ext_resource type="Texture2D" uid="uid://cls2v5v0opuh6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Home.png" id="53"]
+[ext_resource type="Texture2D" uid="uid://bjosg07n5ojg8" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_I.png" id="54"]
+[ext_resource type="Texture2D" uid="uid://bkuj8754vqxif" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Insert.png" id="55"]
+[ext_resource type="Texture2D" uid="uid://d3yr858v62kqi" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_J.png" id="56"]
+[ext_resource type="Texture2D" uid="uid://bwgpab7edgsm6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_K.png" id="57"]
+[ext_resource type="Texture2D" uid="uid://dm8k5sfym47ci" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_L.png" id="58"]
+[ext_resource type="Texture2D" uid="uid://ce0ca5k6c2yvt" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_M.png" id="59"]
+[ext_resource type="Texture2D" uid="uid://cqrbxysx6rr18" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Mark_Left.png" id="60"]
+[ext_resource type="Texture2D" uid="uid://dc41ekjqbt32a" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Mark_Right.png" id="61"]
+[ext_resource type="Texture2D" uid="uid://80ru1d8kaq18" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Minus.png" id="62"]
+[ext_resource type="Texture2D" uid="uid://bxwf4utgf05yq" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_N.png" id="63"]
+[ext_resource type="Texture2D" uid="uid://m8ihbetoucln" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Num_Lock.png" id="64"]
+[ext_resource type="Texture2D" uid="uid://dginct2kfbrwa" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_O.png" id="65"]
+[ext_resource type="Texture2D" uid="uid://lyt1cjxfqvb2" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_P.png" id="66"]
+[ext_resource type="Texture2D" uid="uid://dw64cm43ubg1t" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Page_Down.png" id="67"]
+[ext_resource type="Texture2D" uid="uid://cl4vhqpxeky4g" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Page_Up.png" id="68"]
+[ext_resource type="Texture2D" uid="uid://d0y4vuudthgrb" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Plus.png" id="69"]
+[ext_resource type="Texture2D" uid="uid://baqvcn35ci0c6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Plus_Tall.png" id="70"]
+[ext_resource type="Texture2D" uid="uid://cbs4hquiqxo1p" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Print_Screen.png" id="71"]
+[ext_resource type="Texture2D" uid="uid://c3kd3k0ew2pm7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Q.png" id="72"]
+[ext_resource type="Texture2D" uid="uid://bw0s3p6sb4l50" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Question.png" id="73"]
+[ext_resource type="Texture2D" uid="uid://dp7pbod20pep4" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Quote.png" id="74"]
+[ext_resource type="Texture2D" uid="uid://c5hppwex7rbw1" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_R.png" id="75"]
+[ext_resource type="Texture2D" uid="uid://dhu0yymawkysc" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_S.png" id="76"]
+[ext_resource type="Texture2D" uid="uid://c5emvb54bfu11" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Semicolon.png" id="77"]
+[ext_resource type="Texture2D" uid="uid://dwudk7rgm0tqa" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Shift.png" id="78"]
+[ext_resource type="Texture2D" uid="uid://nsht1nxw23sc" path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Middle.png" id="79"]
+[ext_resource type="Texture2D" uid="uid://bf7iwqorehny5" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Slash.png" id="80"]
+[ext_resource type="Texture2D" uid="uid://cd31w3lqbgdbv" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Space.png" id="81"]
+[ext_resource type="Texture2D" uid="uid://cj0lb5i1qdcqp" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_T.png" id="82"]
+[ext_resource type="Texture2D" uid="uid://daou8njtx12k6" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Tab.png" id="83"]
+[ext_resource type="Texture2D" uid="uid://faoub2wh3608" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Tilda.png" id="84"]
+[ext_resource type="Texture2D" uid="uid://btf6xx1jcpi3o" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_U.png" id="85"]
+[ext_resource type="Texture2D" uid="uid://cnqqmqvtur26n" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_V.png" id="86"]
+[ext_resource type="Texture2D" uid="uid://drxsnfhqb7sd7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_W.png" id="87"]
+[ext_resource type="Texture2D" uid="uid://by2dxycfo4ej1" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_X.png" id="89"]
+[ext_resource type="Texture2D" uid="uid://bduolmeoxbyk7" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Y.png" id="90"]
+[ext_resource type="Texture2D" uid="uid://b1enlf1rdawhv" path="res://CommonScenes/JoypadSupport/Prompts/Keyboard/Keyboard_Black_Z.png" id="91"]
+[ext_resource type="Texture2D" uid="uid://d0hbrtrtslpro" path="res://CommonScenes/JoypadSupport/Prompts/Mouse/Keyboard_Black_Mouse_Right.png" id="92"]
+[ext_resource type="Script" uid="uid://cdke1ykkf7ao4" path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_JoypadIdentifier.gd" id="97"]
+[ext_resource type="Script" uid="uid://dnx32ulybb8l6" path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_InputMapProfiles.gd" id="103"]
+[ext_resource type="Script" uid="uid://okq1clkeuekk" path="res://CommonScenes/JoypadSupport/ComponentScripts/JS_Config.gd" id="128"]
+[ext_resource type="Theme" uid="uid://dsbl7clxwhs5a" path="res://CommonScenes/TentativeMainTheme.tres" id="172_4jx41"]
 
-[sub_resource type="Animation" id=1]
+[sub_resource type="Animation" id="1"]
 resource_name = "base"
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("BackPanel:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ false ]
+"values": [false]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("BackPanel:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [ Color( 1, 1, 1, 0 ) ]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("BackPanel/PressAnyInput/LabelLooper")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
 tracks/2/keys = {
-"clips": PoolStringArray( "" ),
-"times": PoolRealArray( 0 )
+"clips": PackedStringArray(""),
+"times": PackedFloat32Array(0)
 }
 
-[sub_resource type="Animation" id=2]
+[sub_resource type="Animation" id="2"]
 resource_name = "press_button"
 length = 0.3
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("BackPanel:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ true ]
+"values": [true]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("BackPanel:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.3 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("BackPanel/PressAnyInput/LabelLooper")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
 tracks/2/keys = {
-"clips": PoolStringArray( "", "blink_loop" ),
-"times": PoolRealArray( 0, 0.3 )
+"clips": PackedStringArray("", "blink_loop"),
+"times": PackedFloat32Array(0, 0.3)
 }
 
-[sub_resource type="Animation" id=3]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_owwjy"]
+_data = {
+&"base": SubResource("1"),
+&"press_button": SubResource("2")
+}
+
+[sub_resource type="Animation" id="3"]
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [ Color( 1, 1, 1, 1 ) ]
+"values": [Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id=4]
-loop = true
+[sub_resource type="Animation" id="4"]
+loop_mode = 1
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.5 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0.4 ) ]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4jx41"]
+_data = {
+&"base": SubResource("3"),
+&"blink_loop": SubResource("4")
 }
 
 [node name="JoypadSupport" type="CanvasLayer"]
 layer = 100
-script = ExtResource( 3 )
-
-[node name="JoypadIdentifier" type="Node" parent="."]
-script = ExtResource( 97 )
-
-[node name="Playstation" type="ResourcePreloader" parent="JoypadIdentifier"]
-resources = [ PoolStringArray( "0", "0|-1", "0|1", "1", "10", "11", "12", "13", "14", "15", "1|-1", "1|1", "2", "2|-1", "2|1", "3", "3|-1", "3|1", "4", "5", "6", "6|1", "7", "7|1", "8", "9", "Dpad", "Screenshot" ), [ ExtResource( 147 ), ExtResource( 154 ), ExtResource( 156 ), ExtResource( 115 ), ExtResource( 141 ), ExtResource( 108 ), ExtResource( 111 ), ExtResource( 139 ), ExtResource( 138 ), ExtResource( 94 ), ExtResource( 129 ), ExtResource( 152 ), ExtResource( 137 ), ExtResource( 144 ), ExtResource( 157 ), ExtResource( 131 ), ExtResource( 155 ), ExtResource( 153 ), ExtResource( 143 ), ExtResource( 116 ), ExtResource( 145 ), ExtResource( 145 ), ExtResource( 134 ), ExtResource( 134 ), ExtResource( 107 ), ExtResource( 123 ), ExtResource( 142 ), ExtResource( 148 ) ] ]
-
-[node name="Xbox" type="ResourcePreloader" parent="JoypadIdentifier"]
-resources = [ PoolStringArray( "0", "0|-1", "0|1", "1", "10", "11", "12", "13", "14", "15", "1|-1", "1|1", "2", "2|-1", "2|1", "3", "3|-1", "3|1", "4", "5", "6", "6|1", "7", "7|1", "8", "9", "Dpad" ), [ ExtResource( 150 ), ExtResource( 162 ), ExtResource( 159 ), ExtResource( 132 ), ExtResource( 125 ), ExtResource( 120 ), ExtResource( 112 ), ExtResource( 135 ), ExtResource( 124 ), ExtResource( 110 ), ExtResource( 170 ), ExtResource( 172 ), ExtResource( 93 ), ExtResource( 161 ), ExtResource( 165 ), ExtResource( 119 ), ExtResource( 164 ), ExtResource( 168 ), ExtResource( 106 ), ExtResource( 121 ), ExtResource( 136 ), ExtResource( 136 ), ExtResource( 122 ), ExtResource( 122 ), ExtResource( 126 ), ExtResource( 109 ), ExtResource( 133 ) ] ]
-
-[node name="Nintendo" type="ResourcePreloader" parent="JoypadIdentifier"]
-resources = [ PoolStringArray( "0", "0|-1", "0|1", "1", "10", "11", "12", "13", "14", "15", "1|-1", "1|1", "2", "2|-1", "2|1", "3", "3|-1", "3|1", "4", "5", "6", "6|1", "7", "7|1", "8", "9", "Dpad", "Screenshot" ), [ ExtResource( 146 ), ExtResource( 158 ), ExtResource( 173 ), ExtResource( 117 ), ExtResource( 100 ), ExtResource( 101 ), ExtResource( 118 ), ExtResource( 149 ), ExtResource( 114 ), ExtResource( 140 ), ExtResource( 171 ), ExtResource( 167 ), ExtResource( 96 ), ExtResource( 160 ), ExtResource( 166 ), ExtResource( 127 ), ExtResource( 163 ), ExtResource( 169 ), ExtResource( 130 ), ExtResource( 102 ), ExtResource( 99 ), ExtResource( 99 ), ExtResource( 105 ), ExtResource( 105 ), ExtResource( 98 ), ExtResource( 104 ), ExtResource( 113 ), ExtResource( 95 ) ] ]
+script = ExtResource("3")
 
 [node name="ControlProfiles" type="Node" parent="."]
-script = ExtResource( 103 )
+script = ExtResource("103")
 
 [node name="Configs" type="Node" parent="."]
-script = ExtResource( 128 )
+script = ExtResource("128")
 _dir_path = "user://config/"
 _file_name = "joypad_settings.save"
-_actions_to_save = [ "boost", "dash", "shoot" ]
+_actions_to_save = Array[String](["boost", "dash", "shoot"])
+
+[node name="JoypadIdentifier" type="Node" parent="."]
+script = ExtResource("97")
+_input_images_ps = ExtResource("3_owwjy")
+_input_images_xbox = ExtResource("4_4jx41")
+_input_images_nintendo = ExtResource("5_58dc1")
 
 [node name="Keyboard" type="ResourcePreloader" parent="."]
-resources = [ PoolStringArray( "126", "16777217", "16777218", "16777220", "16777221", "16777222", "16777223", "16777224", "16777226", "16777229", "16777230", "16777231", "16777232", "16777233", "16777234", "16777235", "16777236", "16777237", "16777238", "16777239", "16777240", "16777241", "16777242", "16777244", "16777245", "16777246", "16777247", "16777248", "16777249", "16777250", "16777251", "16777252", "16777253", "16777254", "16777255", "16777260", "16777261", "16777345", "16777346", "16777347", "16777349", "16777350", "16777351", "16777352", "16777353", "16777354", "16777355", "16777356", "16777357", "16777358", "16777359", "32", "34", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "59", "61", "63", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93" ), [ ExtResource( 84 ), ExtResource( 37 ), ExtResource( 83 ), ExtResource( 24 ), ExtResource( 35 ), ExtResource( 36 ), ExtResource( 55 ), ExtResource( 32 ), ExtResource( 71 ), ExtResource( 53 ), ExtResource( 34 ), ExtResource( 19 ), ExtResource( 21 ), ExtResource( 20 ), ExtResource( 18 ), ExtResource( 68 ), ExtResource( 67 ), ExtResource( 78 ), ExtResource( 30 ), ExtResource( 29 ), ExtResource( 17 ), ExtResource( 28 ), ExtResource( 64 ), ExtResource( 38 ), ExtResource( 39 ), ExtResource( 40 ), ExtResource( 41 ), ExtResource( 42 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 45 ), ExtResource( 46 ), ExtResource( 47 ), ExtResource( 48 ), ExtResource( 49 ), ExtResource( 88 ), ExtResource( 88 ), ExtResource( 22 ), ExtResource( 80 ), ExtResource( 62 ), ExtResource( 70 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 1 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 81 ), ExtResource( 74 ), ExtResource( 69 ), ExtResource( 60 ), ExtResource( 62 ), ExtResource( 61 ), ExtResource( 80 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 1 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 77 ), ExtResource( 69 ), ExtResource( 73 ), ExtResource( 16 ), ExtResource( 23 ), ExtResource( 27 ), ExtResource( 31 ), ExtResource( 33 ), ExtResource( 50 ), ExtResource( 51 ), ExtResource( 52 ), ExtResource( 54 ), ExtResource( 56 ), ExtResource( 57 ), ExtResource( 58 ), ExtResource( 59 ), ExtResource( 63 ), ExtResource( 65 ), ExtResource( 66 ), ExtResource( 72 ), ExtResource( 75 ), ExtResource( 76 ), ExtResource( 82 ), ExtResource( 85 ), ExtResource( 86 ), ExtResource( 87 ), ExtResource( 89 ), ExtResource( 90 ), ExtResource( 91 ), ExtResource( 25 ), ExtResource( 13 ), ExtResource( 26 ) ] ]
+resources = [PackedStringArray("126", "32", "34", "4194305", "4194306", "4194308", "4194309", "4194310", "4194311", "4194312", "4194314", "4194317", "4194318", "4194319", "4194320", "4194321", "4194322", "4194323", "4194324", "4194325", "4194326", "4194328", "4194329", "4194330", "4194332", "4194333", "4194334", "4194335", "4194336", "4194337", "4194338", "4194339", "4194340", "4194341", "4194342", "4194343", "4194433", "4194434", "4194435", "4194437", "4194438", "4194439", "4194440", "4194441", "4194442", "4194443", "4194444", "4194445", "4194446", "4194447", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "59", "61", "63", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93"), [ExtResource("84"), ExtResource("81"), ExtResource("74"), ExtResource("37"), ExtResource("83"), ExtResource("24"), ExtResource("35"), ExtResource("36"), ExtResource("55"), ExtResource("32"), ExtResource("71"), ExtResource("53"), ExtResource("34"), ExtResource("19"), ExtResource("21"), ExtResource("20"), ExtResource("18"), ExtResource("68"), ExtResource("67"), ExtResource("78"), ExtResource("30"), ExtResource("17"), ExtResource("28"), ExtResource("64"), ExtResource("38"), ExtResource("39"), ExtResource("40"), ExtResource("41"), ExtResource("42"), ExtResource("43"), ExtResource("44"), ExtResource("45"), ExtResource("46"), ExtResource("47"), ExtResource("48"), ExtResource("49"), ExtResource("22"), ExtResource("80"), ExtResource("62"), ExtResource("70"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("1"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("69"), ExtResource("60"), ExtResource("62"), ExtResource("61"), ExtResource("80"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("1"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("77"), ExtResource("69"), ExtResource("73"), ExtResource("16"), ExtResource("23"), ExtResource("27"), ExtResource("31"), ExtResource("33"), ExtResource("50"), ExtResource("51"), ExtResource("52"), ExtResource("54"), ExtResource("56"), ExtResource("57"), ExtResource("58"), ExtResource("59"), ExtResource("63"), ExtResource("65"), ExtResource("66"), ExtResource("72"), ExtResource("75"), ExtResource("76"), ExtResource("82"), ExtResource("85"), ExtResource("86"), ExtResource("87"), ExtResource("89"), ExtResource("90"), ExtResource("91"), ExtResource("25"), ExtResource("13"), ExtResource("26")]]
 
 [node name="Mouse" type="ResourcePreloader" parent="."]
-resources = [ PoolStringArray( "1", "2", "3", "4", "5", "NeutralMouse" ), [ ExtResource( 14 ), ExtResource( 92 ), ExtResource( 79 ), ExtResource( 79 ), ExtResource( 79 ), ExtResource( 15 ) ] ]
+resources = [PackedStringArray("1", "2", "3", "4", "5", "NeutralMouse"), [ExtResource("14"), ExtResource("92"), ExtResource("79"), ExtResource("79"), ExtResource("79"), ExtResource("15")]]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_owwjy")
+}
 autoplay = "base"
-anims/base = SubResource( 1 )
-anims/press_button = SubResource( 2 )
 
 [node name="BackPanel" type="ColorRect" parent="."]
 visible = false
-modulate = Color( 1, 1, 1, 0 )
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color( 0.19, 0.1, 0.2, 0.4 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+color = Color(0.19, 0.1, 0.2, 0.4)
 
 [node name="PressAnyInput" type="Label" parent="BackPanel"]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -20.0
-margin_top = -7.0
-margin_right = 20.0
-margin_bottom = 7.0
+offset_left = -20.0
+offset_top = -7.0
+offset_right = 20.0
+offset_bottom = 7.0
 grow_horizontal = 2
 grow_vertical = 2
-custom_fonts/font = ExtResource( 151 )
+theme = ExtResource("172_4jx41")
+theme_type_variation = &"ThickText"
 text = "Press any button"
-script = ExtResource( 2 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+script = ExtResource("2")
 
 [node name="LabelLooper" type="AnimationPlayer" parent="BackPanel/PressAnyInput"]
+libraries = {
+&"": SubResource("AnimationLibrary_4jx41")
+}
 autoplay = "base"
-anims/base = SubResource( 3 )
-anims/blink_loop = SubResource( 4 )
+
 [connection signal="joypad_connected" from="." to="BackPanel/PressAnyInput" method="_on_JoypadSupport_joypad_connected"]
 [connection signal="joypad_disconnected" from="." to="BackPanel/PressAnyInput" method="_on_JoypadSupport_joypad_disconnected"]

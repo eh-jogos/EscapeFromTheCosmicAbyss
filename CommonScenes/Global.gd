@@ -10,6 +10,7 @@ signal barrier_tentacle_killed
 signal shield_energy_updated_to(energy)
 
 # Color Menu Signals
+#TODO: Probably move this signals into Color Menu?
 # warning-ignore:unused_signal
 signal page_updated(first_button, last_button)
 # warning-ignore:unused_signal
@@ -24,12 +25,15 @@ signal color_picker_opened
 signal color_picker_closed
 
 #Achievements Menu Signals
+#TODO: Probably move this signals into Achievement Menu?
 # warning-ignore:unused_signal
 signal achievement_info_sent(title, description)
 
 # Camera Shake Signal
 # warning-ignore:unused_signal
 signal shake_trauma_added(trauma)
+signal continuous_shake_started(trauma)
+signal continuous_shake_ended
 
 #Boss signals
 # warning-ignore:unused_signal
@@ -63,7 +67,7 @@ const HIGHSCORE_LVL_10 = 220
 const HIGHSCORE_LVL_11 = 175
 const HIGHSCORE_LVL_12 = 340
 
-var savefile = File.new()
+var savefile: FileAccess = null
 var savepath = "user://savegame.save"
 var savedata = {}
 var version = 1.1
@@ -195,7 +199,8 @@ var base_savedata = {
 	"colors": {},
 }
 
-onready var achievements_handler: AchievementsHandler = $AchievementsHandler
+@onready var achievements_handler: AchievementsHandler = $AchievementsHandler
+@onready var mouse_pointer_hander: MousePointerHandler = $MousePointerHandler
 
 func _ready():
 	base_savedata.colors = default_color_scheme.duplicate(true)
@@ -203,13 +208,13 @@ func _ready():
 
 
 func check_savefile():
-	if not savefile.file_exists(savepath):
+	if not FileAccess.file_exists(savepath):
 		reset_savefile()
 	
 	read()
 	
 	if savedata.has("options") and savedata["options"].has("fullscreen"):
-		OS.set_window_fullscreen(savedata["options"]["fullscreen"])
+		get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (savedata["options"]["fullscreen"]) else Window.MODE_WINDOWED
 	else:
 		print("NO FULLSCREEN OPTION ON SAVE")
 	
@@ -230,13 +235,13 @@ func reset_savefile():
 
 
 func save():
-	savefile.open(savepath,File.WRITE)
+	savefile = FileAccess.open(savepath,FileAccess.WRITE)
 	savefile.store_var(savedata)
 	savefile.close()
 
 
 func read():
-	savefile.open(savepath,File.READ)
+	savefile = FileAccess.open(savepath,FileAccess.READ)
 	var old_save = savefile.get_var()
 	
 	if old_save == null:
@@ -248,7 +253,7 @@ func read():
 			savefile.close()
 	
 	if OS.is_debug_build():
-		printraw(var2str(savedata))
+		printraw(var_to_str(savedata))
 		printraw("\n")
 
 
